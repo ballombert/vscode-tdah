@@ -1,0 +1,11 @@
+{
+  "workbench.welcomePage.walkthroughs.enabled": false,
+  "extensions.ignoreRecommendations": true,
+  "[sql]": {
+    "editor.defaultFormatter": "ms-mssql.mssql",
+    "editor.formatOnSave": true
+  },
+  "mssql.connections": [],
+  "mssql.queryHistory.enabled": true,
+  "mssql.queryHistory.limit": 50
+}

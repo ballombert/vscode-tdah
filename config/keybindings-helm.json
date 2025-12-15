@@ -1,0 +1,31 @@
+[
+  {
+    "key": "ctrl+k a",
+    "command": "workbench.action.tasks.runTask",
+    "args": "kubectl-apply",
+    "when": "editorLangId == yaml"
+  },
+  {
+    "key": "ctrl+k v",
+    "command": "workbench.action.tasks.runTask",
+    "args": "kubectl-get",
+    "when": "resourceScheme == file"
+  },
+  {
+    "key": "ctrl+k l",
+    "command": "workbench.action.tasks.runTask",
+    "args": "kubectl-logs",
+    "when": "resourceScheme == file"
+  },
+  {
+    "key": "ctrl+k d",
+    "command": "workbench.action.tasks.runTask",
+    "args": "helm-deploy",
+    "when": "editorLangId == yaml"
+  },
+  {
+    "key": "ctrl+k f",
+    "command": "editor.action.formatDocument",
+    "when": "editorLangId == yaml"
+  }
+]

@@ -1,0 +1,25 @@
+[
+  {
+    "key": "ctrl+k e",
+    "command": "workbench.action.tasks.runTask",
+    "args": "execute-query",
+    "when": "editorLangId == sql"
+  },
+  {
+    "key": "ctrl+k f",
+    "command": "editor.action.formatDocument",
+    "when": "editorLangId == sql"
+  },
+  {
+    "key": "ctrl+k d",
+    "command": "workbench.action.tasks.runTask",
+    "args": "switch-database",
+    "when": "editorLangId == sql"
+  },
+  {
+    "key": "ctrl+k c",
+    "command": "workbench.action.tasks.runTask",
+    "args": "clear-results",
+    "when": "editorLangId == sql"
+  }
+]

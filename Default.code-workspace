@@ -1,0 +1,12 @@
+{
+  "folders": [
+    {
+      "path": ".",
+      "name": "TDAH-Profiles-Root"
+    }
+  ],
+  "settings": {
+    "workbench.colorTheme": "TDAH Minimal - Gris/Bleu Pastel",
+    "workbench.iconTheme": "Minimal"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "folders": [
+    {
+      "path": "projects/helm",
+      "name": "Helm/K8s Projects"
+    }
+  ],
+  "settings": {
+    "workbench.colorTheme": "TDAH Minimal - Gris/Bleu Pastel",
+    "workbench.iconTheme": "Minimal",
+    "[yaml]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode",
+      "editor.formatOnSave": true
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-kubernetes-tools.vscode-kubernetes-tools",
+      "appulse.vscode-helm",
+      "ms-azuretools.vscode-docker",
+      "redhat.vscode-yaml"
+    ]
+  }
+}

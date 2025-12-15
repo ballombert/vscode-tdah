@@ -1,0 +1,11 @@
+{
+  "workbench.welcomePage.walkthroughs.enabled": false,
+  "extensions.ignoreRecommendations": true,
+  "[yaml]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[dockerfile]": {
+    "editor.defaultFormatter": "ms-azuretools.vscode-docker"
+  }
+}

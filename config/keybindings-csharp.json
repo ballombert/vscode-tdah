@@ -1,0 +1,30 @@
+[
+  {
+    "key": "ctrl+k b",
+    "command": "workbench.action.tasks.runTask",
+    "args": "build",
+    "when": "editorLangId == csharp"
+  },
+  {
+    "key": "ctrl+k r",
+    "command": "workbench.action.tasks.runTask",
+    "args": "run",
+    "when": "editorLangId == csharp"
+  },
+  {
+    "key": "ctrl+k t",
+    "command": "workbench.action.tasks.runTask",
+    "args": "test",
+    "when": "editorLangId == csharp"
+  },
+  {
+    "key": "ctrl+k d",
+    "command": "workbench.action.debug.start",
+    "when": "!inDebugMode && editorLangId == csharp"
+  },
+  {
+    "key": "ctrl+k f",
+    "command": "editor.action.formatDocument",
+    "when": "editorLangId == csharp"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "workbench.welcomePage.walkthroughs.enabled": false,
+  "extensions.ignoreRecommendations": true,
+  "[csharp]": {
+    "editor.defaultFormatter": "ms-dotnettools.csharp",
+    "editor.formatOnSave": true
+  },
+  "[cake]": {
+    "editor.defaultFormatter": "cake-build.cake-vscode",
+    "editor.formatOnSave": true
+  },
+  "omnisharp.enableRoslynAnalyzers": true,
+  "omnisharp.enableEditorConfigSupport": true
+}

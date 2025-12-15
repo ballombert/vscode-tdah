@@ -1,0 +1,25 @@
+{
+  "folders": [
+    {
+      "path": "projects/sql",
+      "name": "SQL Projects"
+    }
+  ],
+  "settings": {
+    "workbench.colorTheme": "TDAH Minimal - Gris/Bleu Pastel",
+    "workbench.iconTheme": "Minimal",
+    "[sql]": {
+      "editor.defaultFormatter": "ms-mssql.mssql",
+      "editor.formatOnSave": true
+    },
+    "mssql.queryHistory.enabled": true,
+    "mssql.queryHistory.limit": 50
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-mssql.mssql",
+      "cweijan.dbvs",
+      "dracula-theme.theme-dracula"
+    ]
+  }
+}

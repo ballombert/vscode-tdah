@@ -1,0 +1,53 @@
+[
+  {
+    "key": "ctrl+k ctrl+c",
+    "command": "git.commit",
+    "when": "scmProvider == git"
+  },
+  {
+    "key": "ctrl+k ctrl+s",
+    "command": "git.sync",
+    "when": "scmProvider == git"
+  },
+  {
+    "key": "ctrl+k ctrl+p",
+    "command": "git.push",
+    "when": "scmProvider == git"
+  },
+  {
+    "key": "ctrl+g",
+    "command": "git.openRepository"
+  },
+  {
+    "key": "ctrl+k z",
+    "command": "workbench.action.toggleZenMode"
+  },
+  {
+    "key": "ctrl+k x",
+    "command": "notifications.clearAll"
+  },
+  {
+    "key": "ctrl+k u",
+    "command": "workbench.action.openSettingsJson"
+  },
+  {
+    "key": "ctrl+shift+f",
+    "command": "workbench.action.findInFiles"
+  },
+  {
+    "key": "ctrl+shift+e",
+    "command": "workbench.view.explorer"
+  },
+  {
+    "key": "ctrl+shift+g",
+    "command": "workbench.view.scm"
+  },
+  {
+    "key": "ctrl+shift+d",
+    "command": "workbench.view.debug"
+  },
+  {
+    "key": "ctrl+j",
+    "command": "workbench.action.togglePanel"
+  }
+]

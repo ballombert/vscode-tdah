@@ -1,0 +1,31 @@
+[
+  {
+    "key": "ctrl+k j",
+    "command": "workbench.action.tasks.runTask",
+    "args": "trigger-build",
+    "when": "resourceScheme == file"
+  },
+  {
+    "key": "ctrl+k l",
+    "command": "workbench.action.tasks.runTask",
+    "args": "view-logs",
+    "when": "resourceScheme == file"
+  },
+  {
+    "key": "ctrl+k a",
+    "command": "workbench.action.tasks.runTask",
+    "args": "abort-build",
+    "when": "resourceScheme == file"
+  },
+  {
+    "key": "ctrl+k s",
+    "command": "workbench.action.tasks.runTask",
+    "args": "build-status",
+    "when": "resourceScheme == file"
+  },
+  {
+    "key": "ctrl+k f",
+    "command": "editor.action.formatDocument",
+    "when": "editorLangId == groovy"
+  }
+]

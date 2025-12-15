@@ -1,0 +1,24 @@
+{
+  "folders": [
+    {
+      "path": "projects/csharp",
+      "name": "C# Projects"
+    }
+  ],
+  "settings": {
+    "workbench.colorTheme": "TDAH Minimal - Gris/Bleu Pastel",
+    "workbench.iconTheme": "Minimal",
+    "[csharp]": {
+      "editor.defaultFormatter": "ms-dotnettools.csharp",
+      "editor.formatOnSave": true
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-dotnettools.csharp",
+      "ms-dotnettools.vscode-dotnet-runtime",
+      "cake-build.cake-vscode",
+      "jmrog.vscode-nuget-package-manager"
+    ]
+  }
+}

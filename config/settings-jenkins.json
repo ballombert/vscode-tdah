@@ -1,0 +1,12 @@
+{
+  "workbench.welcomePage.walkthroughs.enabled": false,
+  "extensions.ignoreRecommendations": true,
+  "[groovy]": {
+    "editor.defaultFormatter": null
+  },
+  "[log]": {
+    "editor.wordWrap": "on",
+    "editor.formatOnSave": false
+  },
+  "terminal.integrated.scrollback": 5000
+}

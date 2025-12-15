@@ -1,0 +1,11 @@
+{
+  "workbench.welcomePage.walkthroughs.enabled": false,
+  "extensions.ignoreRecommendations": true,
+  "[powershell]": {
+    "editor.defaultFormatter": "ms-vscode.powershell",
+    "editor.formatOnSave": true
+  },
+  "powershell.codeFormatting.Preset": "OTBS",
+  "powershell.scriptAnalysis.enable": true,
+  "terminal.integrated.defaultProfile.windows": "PowerShell"
+}

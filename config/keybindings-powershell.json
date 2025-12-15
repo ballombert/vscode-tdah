@@ -1,0 +1,28 @@
+[
+  {
+    "key": "ctrl+k e",
+    "command": "workbench.action.tasks.runTask",
+    "args": "execute-script",
+    "when": "editorLangId == powershell"
+  },
+  {
+    "key": "ctrl+k n",
+    "command": "workbench.action.files.newUntitledFile",
+    "when": "editorLangId == powershell"
+  },
+  {
+    "key": "ctrl+k s",
+    "command": "workbench.action.files.save",
+    "when": "editorLangId == powershell"
+  },
+  {
+    "key": "ctrl+k f",
+    "command": "editor.action.formatDocument",
+    "when": "editorLangId == powershell"
+  },
+  {
+    "key": "ctrl+k l",
+    "command": "workbench.action.togglePanel",
+    "when": "editorLangId == powershell"
+  }
+]

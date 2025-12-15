@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.local
+*.code-profile
+projects/*/node_modules/
+projects/*/bin/
+projects/*/obj/
+projects/*/.venv/
+.vscode/
+!.vscode/settings.json

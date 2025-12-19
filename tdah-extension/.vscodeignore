@@ -1,0 +1,9 @@
+# Exclude everything by default
+**
+
+# Include only what we need for the theme
+!package.json
+!themes/**
+!README.md
+!LICENSE
+!icon.png

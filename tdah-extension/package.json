@@ -1,0 +1,391 @@
+{
+    "name": "tdah-theme-minimal",
+    "displayName": "TDAH Minimal - Gris/Bleu Pastel",
+    "description": "Theme minimaliste gris/bleu pastel pour TDAH",
+    "version": "1.1.0",
+    "publisher": "tdah",
+    "license": "MIT",
+    "icon": "icon.png",
+    "galleryBanner": {
+        "color": "#1A1A1A",
+        "theme": "dark"
+    },
+    "engines": {
+        "vscode": "^1.90.0"
+    },
+    "categories": [
+        "Themes"
+    ],
+    "contributes": {
+        "themes": [
+            {
+                "label": "TDAH Minimal",
+                "uiTheme": "vs-dark",
+                "path": "./themes/tdah-minimal-color-theme.json"
+            },
+            {
+                "label": "TDAH Twilight Soft",
+                "uiTheme": "vs-dark",
+                "path": "./themes/tdah-twilight-soft-color-theme.json"
+            },
+            {
+                "label": "TDAH Twilight Hard",
+                "uiTheme": "vs-dark",
+                "path": "./themes/tdah-twilight-hard-color-theme.json"
+            }
+        ],
+        "profiles": [
+            {
+                "id": "tdah.default",
+                "name": "Default",
+                "settings": {
+                    "editor.fontSize": 18,
+                    "editor.fontFamily": "Fira Code",
+                    "editor.fontWeight": "500",
+                    "editor.fontLigatures": true,
+                    "editor.lineHeight": 1.5,
+                    "editor.letterSpacing": 0.5,
+                    "editor.wordWrap": "on",
+                    "editor.wordWrapColumn": 100,
+                    "editor.minimap.enabled": false,
+                    "editor.renderIndentGuides": false,
+                    "editor.hideCursorInOverviewRuler": true,
+                    "editor.rulers": [],
+                    "editor.renderWhitespace": "none",
+                    "editor.scrollBeyondLastLine": false,
+                    "editor.smoothScrolling": true,
+                    "editor.cursorBlinking": "blink",
+                    "editor.cursorStyle": "line",
+                    "editor.cursorWidth": 2,
+                    "editor.inlineSuggest.enabled": false,
+                    "editor.suggest.preview": false,
+                    "editor.suggest.showWords": false,
+                    "editor.codeActionsOnSave": {
+                        "source.fixAll": "explicit",
+                        "source.organizeImports": "explicit"
+                    },
+                    "editor.formatOnPaste": true,
+                    "editor.formatOnSave": true,
+                    "workbench.colorTheme": "TDAH Minimal - Gris/Bleu Pastel",
+                    "workbench.iconTheme": "Minimal",
+                    "workbench.activityBar.visible": true,
+                    "workbench.statusBar.visible": true,
+                    "workbench.panel.defaultLocation": "bottom",
+                    "workbench.sideBar.location": "left",
+                    "workbench.editor.enablePreview": false,
+                    "workbench.editor.enablePreviewFromQuickOpen": false,
+                    "workbench.startupEditor": "none",
+                    "workbench.commandPalette.history": 30,
+                    "workbench.commandPalette.preserveInput": true,
+                    "workbench.colorCustomizations": {
+                        "editorCursor.foreground": "#89CFF0",
+                        "editorCursor.background": "#191919",
+                        "editor.background": "#191919",
+                        "editor.foreground": "#E8E8E8",
+                        "editor.lineNumberColor": "#4A4A4A",
+                        "editor.lineHighlightBackground": "#252525",
+                        "editorBracketMatch.border": "#FFD700"
+                    },
+                    "breadcrumbs.enabled": false,
+                    "explorer.decorations.badges": false,
+                    "explorer.decorations.colors": false,
+                    "explorer.confirmDelete": true,
+                    "explorer.confirmDragAndDrop": true,
+                    "explorer.openEditors.visible": 5,
+                    "accessibility.dimUnfocused.enabled": true,
+                    "accessibility.dimUnfocused.opacity": 0.6,
+                    "accessibility.signals.clear": "on",
+                    "accessibility.signals.volume": 50,
+                    "files.autoSave": "afterDelay",
+                    "files.autoSaveDelay": 1000,
+                    "files.defaultLanguage": "",
+                    "files.trimTrailingWhitespace": true,
+                    "files.trimFinalNewline": true,
+                    "files.insertFinalNewline": true,
+                    "files.exclude": {
+                        "**/.git": true,
+                        "**/.gitignore": false,
+                        "**/node_modules": true,
+                        "**/.vscode": false,
+                        "**/dist": true,
+                        "**/build": true,
+                        "**/.DS_Store": true
+                    },
+                    "search.followSymlinks": true,
+                    "search.useParentIgnoreFiles": true,
+                    "search.exclude": {
+                        "**/node_modules": true,
+                        "**/dist": true,
+                        "**/.git": true
+                    },
+                    "git.autofetch": false,
+                    "git.autorefresh": true,
+                    "git.confirmSync": false,
+                    "git.ignoreRepoLimit": false,
+                    "git.ignoreLimitWarning": true,
+                    "git.pruneOnFetch": true,
+                    "gitlens.telemetry.enabled": false,
+                    "scm.defaultViewSortOrder": "discovery",
+                    "extensions.ignoreRecommendations": false,
+                    "extensions.autoUpdate": true,
+                    "extensions.autoCheckUpdates": true,
+                    "terminal.integrated.fontSize": 16,
+                    "terminal.integrated.fontFamily": "Fira Code",
+                    "terminal.integrated.profiles.windows": {
+                        "PowerShell": {
+                            "source": "PowerShell",
+                            "icon": "terminal-powershell"
+                        },
+                        "Command Prompt": {
+                            "path": [
+                                "${env:windir}\\System32\\cmd.exe"
+                            ],
+                            "icon": "terminal-cmd"
+                        }
+                    },
+                    "terminal.integrated.defaultProfile.windows": "PowerShell",
+                    "terminal.integrated.shellArgs.windows": [],
+                    "terminal.integrated.smoothScrolling": true,
+                    "terminal.integrated.scrollback": 1000,
+                    "terminal.integrated.tabs.enabled": true,
+                    "terminal.integrated.tabs.showActiveTerminal": "auto",
+                    "terminal.integrated.minimumContrastRatio": 7,
+                    "notifications.banner": false,
+                    "notifications.position": "bottom-right",
+                    "debug.console.fontSize": 16,
+                    "debug.console.fontFamily": "Fira Code",
+                    "debug.showInlineBreakpointCandidates": false,
+                    "debug.showBreakpointUnverifiedWarning": false,
+                    "window.menuBarVisibility": "toggle",
+                    "window.titleBarStyle": "custom",
+                    "window.commandCenter": true,
+                    "window.confirmBeforeClose": "keyboardOnly",
+                    "[markdown]": {
+                        "editor.wordWrap": "on",
+                        "editor.quickSuggestions": false
+                    },
+                    "[json]": {
+                        "editor.defaultFormatter": "esbenp.prettier-vscode",
+                        "editor.formatOnSave": true
+                    },
+                    "[powershell]": {
+                        "editor.defaultFormatter": "ms-vscode.powershell",
+                        "editor.formatOnSave": true
+                    },
+                    "[csharp]": {
+                        "editor.defaultFormatter": "ms-dotnettools.csharp",
+                        "editor.formatOnSave": true
+                    }
+                },
+                "keybindings": [
+                    { "key": "ctrl+k ctrl+c", "command": "git.commit", "when": "scmProvider == git" },
+                    { "key": "ctrl+k ctrl+s", "command": "git.sync", "when": "scmProvider == git" },
+                    { "key": "ctrl+k ctrl+p", "command": "git.push", "when": "scmProvider == git" },
+                    { "key": "ctrl+g", "command": "git.openRepository" },
+                    { "key": "ctrl+k z", "command": "workbench.action.toggleZenMode" },
+                    { "key": "ctrl+k x", "command": "notifications.clearAll" },
+                    { "key": "ctrl+k u", "command": "workbench.action.openSettingsJson" },
+                    { "key": "ctrl+shift+f", "command": "workbench.action.findInFiles" },
+                    { "key": "ctrl+shift+e", "command": "workbench.view.explorer" },
+                    { "key": "ctrl+shift+g", "command": "workbench.view.scm" },
+                    { "key": "ctrl+shift+d", "command": "workbench.view.debug" },
+                    { "key": "ctrl+j", "command": "workbench.action.togglePanel" }
+                ],
+                "extensions": { "enabled": [] }
+            },
+            {
+                "id": "tdah.csharp-cake",
+                "name": "C#-Cake",
+                "settings": {
+                    "workbench.colorTheme": "TDAH Minimal - Gris/Bleu Pastel",
+                    "workbench.iconTheme": "Minimal",
+                    "editor.fontSize": 18,
+                    "editor.fontFamily": "Fira Code",
+                    "editor.minimap.enabled": false,
+                    "breadcrumbs.enabled": false,
+                    "extensions.ignoreRecommendations": true,
+                    "omnisharp.enableRoslynAnalyzers": true,
+                    "omnisharp.enableEditorConfigSupport": true,
+                    "[csharp]": { "editor.defaultFormatter": "ms-dotnettools.csharp", "editor.formatOnSave": true },
+                    "[cake]": { "editor.defaultFormatter": "cake-build.cake-vscode", "editor.formatOnSave": true }
+                },
+                "keybindings": [
+                    { "key": "ctrl+k ctrl+c", "command": "git.commit", "when": "scmProvider == git" },
+                    { "key": "ctrl+k ctrl+s", "command": "git.sync", "when": "scmProvider == git" },
+                    { "key": "ctrl+k ctrl+p", "command": "git.push", "when": "scmProvider == git" },
+                    { "key": "ctrl+g", "command": "git.openRepository" },
+                    { "key": "ctrl+k z", "command": "workbench.action.toggleZenMode" },
+                    { "key": "ctrl+k x", "command": "notifications.clearAll" },
+                    { "key": "ctrl+k u", "command": "workbench.action.openSettingsJson" },
+                    { "key": "ctrl+shift+f", "command": "workbench.action.findInFiles" },
+                    { "key": "ctrl+shift+e", "command": "workbench.view.explorer" },
+                    { "key": "ctrl+shift+g", "command": "workbench.view.scm" },
+                    { "key": "ctrl+shift+d", "command": "workbench.view.debug" },
+                    { "key": "ctrl+j", "command": "workbench.action.togglePanel" },
+                    { "key": "ctrl+k b", "command": "workbench.action.tasks.runTask", "args": "build", "when": "editorLangId == csharp" },
+                    { "key": "ctrl+k r", "command": "workbench.action.tasks.runTask", "args": "run", "when": "editorLangId == csharp" },
+                    { "key": "ctrl+k t", "command": "workbench.action.tasks.runTask", "args": "test", "when": "editorLangId == csharp" },
+                    { "key": "ctrl+k d", "command": "workbench.action.debug.start", "when": "!inDebugMode && editorLangId == csharp" },
+                    { "key": "ctrl+k f", "command": "editor.action.formatDocument", "when": "editorLangId == csharp" }
+                ],
+                "extensions": {
+                    "enabled": [
+                        "ms-dotnettools.csharp",
+                        "cake-build.cake-vscode",
+                        "jmrog.vscode-nuget-package-manager"
+                    ]
+                }
+            },
+            {
+                "id": "tdah.helm-k8s",
+                "name": "Helm-K8s",
+                "settings": {
+                    "workbench.colorTheme": "TDAH Minimal - Gris/Bleu Pastel",
+                    "workbench.iconTheme": "Minimal",
+                    "editor.fontSize": 18,
+                    "editor.fontFamily": "Fira Code",
+                    "editor.minimap.enabled": false,
+                    "breadcrumbs.enabled": false,
+                    "extensions.ignoreRecommendations": true,
+                    "[yaml]": { "editor.defaultFormatter": "esbenp.prettier-vscode", "editor.formatOnSave": true },
+                    "[dockerfile]": { "editor.defaultFormatter": "ms-azuretools.vscode-docker" }
+                },
+                "keybindings": [
+                    { "key": "ctrl+k ctrl+c", "command": "git.commit", "when": "scmProvider == git" },
+                    { "key": "ctrl+k ctrl+s", "command": "git.sync", "when": "scmProvider == git" },
+                    { "key": "ctrl+k ctrl+p", "command": "git.push", "when": "scmProvider == git" },
+                    { "key": "ctrl+g", "command": "git.openRepository" },
+                    { "key": "ctrl+k z", "command": "workbench.action.toggleZenMode" },
+                    { "key": "ctrl+k x", "command": "notifications.clearAll" },
+                    { "key": "ctrl+k u", "command": "workbench.action.openSettingsJson" },
+                    { "key": "ctrl+shift+f", "command": "workbench.action.findInFiles" },
+                    { "key": "ctrl+shift+e", "command": "workbench.view.explorer" },
+                    { "key": "ctrl+shift+g", "command": "workbench.view.scm" },
+                    { "key": "ctrl+shift+d", "command": "workbench.view.debug" },
+                    { "key": "ctrl+j", "command": "workbench.action.togglePanel" },
+                    { "key": "ctrl+k a", "command": "workbench.action.tasks.runTask", "args": "kubectl-apply", "when": "editorLangId == yaml" },
+                    { "key": "ctrl+k v", "command": "workbench.action.tasks.runTask", "args": "kubectl-get", "when": "resourceScheme == file" },
+                    { "key": "ctrl+k l", "command": "workbench.action.tasks.runTask", "args": "kubectl-logs", "when": "resourceScheme == file" },
+                    { "key": "ctrl+k d", "command": "workbench.action.tasks.runTask", "args": "helm-deploy", "when": "editorLangId == yaml" },
+                    { "key": "ctrl+k f", "command": "editor.action.formatDocument", "when": "editorLangId == yaml" }
+                ],
+                "extensions": {
+                    "enabled": [
+                        "ms-kubernetes-tools.vscode-kubernetes-tools",
+                        "ms-azuretools.vscode-docker",
+                        "redhat.vscode-yaml",
+                        "tim-koehler.helm"
+                    ]
+                }
+            },
+            {
+                "id": "tdah.jenkins",
+                "name": "Jenkins",
+                "settings": {
+                    "workbench.colorTheme": "TDAH Minimal - Gris/Bleu Pastel",
+                    "workbench.iconTheme": "Minimal",
+                    "editor.fontSize": 18,
+                    "editor.fontFamily": "Fira Code",
+                    "editor.minimap.enabled": false,
+                    "breadcrumbs.enabled": false,
+                    "extensions.ignoreRecommendations": true,
+                    "[log]": { "editor.wordWrap": "on", "editor.formatOnSave": false },
+                    "terminal.integrated.scrollback": 5000
+                },
+                "keybindings": [
+                    { "key": "ctrl+k ctrl+c", "command": "git.commit", "when": "scmProvider == git" },
+                    { "key": "ctrl+k ctrl+s", "command": "git.sync", "when": "scmProvider == git" },
+                    { "key": "ctrl+k ctrl+p", "command": "git.push", "when": "scmProvider == git" },
+                    { "key": "ctrl+g", "command": "git.openRepository" },
+                    { "key": "ctrl+k z", "command": "workbench.action.toggleZenMode" },
+                    { "key": "ctrl+k x", "command": "notifications.clearAll" },
+                    { "key": "ctrl+k u", "command": "workbench.action.openSettingsJson" },
+                    { "key": "ctrl+shift+f", "command": "workbench.action.findInFiles" },
+                    { "key": "ctrl+shift+e", "command": "workbench.view.explorer" },
+                    { "key": "ctrl+shift+g", "command": "workbench.view.scm" },
+                    { "key": "ctrl+shift+d", "command": "workbench.view.debug" },
+                    { "key": "ctrl+j", "command": "workbench.action.togglePanel" },
+                    { "key": "ctrl+k j", "command": "workbench.action.tasks.runTask", "args": "trigger-build", "when": "resourceScheme == file" },
+                    { "key": "ctrl+k l", "command": "workbench.action.tasks.runTask", "args": "view-logs", "when": "resourceScheme == file" },
+                    { "key": "ctrl+k a", "command": "workbench.action.tasks.runTask", "args": "abort-build", "when": "resourceScheme == file" },
+                    { "key": "ctrl+k s", "command": "workbench.action.tasks.runTask", "args": "build-status", "when": "resourceScheme == file" },
+                    { "key": "ctrl+k f", "command": "editor.action.formatDocument", "when": "editorLangId == groovy" }
+                ],
+                "extensions": { "enabled": [ "emilast.LogFileHighlighter" ] }
+            },
+            {
+                "id": "tdah.powershell-core",
+                "name": "PowerShell-Core",
+                "settings": {
+                    "workbench.colorTheme": "TDAH Minimal - Gris/Bleu Pastel",
+                    "workbench.iconTheme": "Minimal",
+                    "editor.fontSize": 18,
+                    "editor.fontFamily": "Fira Code",
+                    "editor.minimap.enabled": false,
+                    "breadcrumbs.enabled": false,
+                    "extensions.ignoreRecommendations": true,
+                    "[powershell]": { "editor.defaultFormatter": "ms-vscode.powershell", "editor.formatOnSave": true },
+                    "powershell.codeFormatting.Preset": "OTBS",
+                    "powershell.scriptAnalysis.enable": true,
+                    "terminal.integrated.defaultProfile.windows": "PowerShell"
+                },
+                "keybindings": [
+                    { "key": "ctrl+k ctrl+c", "command": "git.commit", "when": "scmProvider == git" },
+                    { "key": "ctrl+k ctrl+s", "command": "git.sync", "when": "scmProvider == git" },
+                    { "key": "ctrl+k ctrl+p", "command": "git.push", "when": "scmProvider == git" },
+                    { "key": "ctrl+g", "command": "git.openRepository" },
+                    { "key": "ctrl+k z", "command": "workbench.action.toggleZenMode" },
+                    { "key": "ctrl+k x", "command": "notifications.clearAll" },
+                    { "key": "ctrl+k u", "command": "workbench.action.openSettingsJson" },
+                    { "key": "ctrl+shift+f", "command": "workbench.action.findInFiles" },
+                    { "key": "ctrl+shift+e", "command": "workbench.view.explorer" },
+                    { "key": "ctrl+shift+g", "command": "workbench.view.scm" },
+                    { "key": "ctrl+shift+d", "command": "workbench.view.debug" },
+                    { "key": "ctrl+j", "command": "workbench.action.togglePanel" },
+                    { "key": "ctrl+k e", "command": "workbench.action.tasks.runTask", "args": "execute-script", "when": "editorLangId == powershell" },
+                    { "key": "ctrl+k n", "command": "workbench.action.files.newUntitledFile", "when": "editorLangId == powershell" },
+                    { "key": "ctrl+k s", "command": "workbench.action.files.save", "when": "editorLangId == powershell" },
+                    { "key": "ctrl+k f", "command": "editor.action.formatDocument", "when": "editorLangId == powershell" },
+                    { "key": "ctrl+k l", "command": "workbench.action.togglePanel", "when": "editorLangId == powershell" }
+                ],
+                "extensions": { "enabled": [ "ms-vscode.powershell" ] }
+            },
+            {
+                "id": "tdah.sql-server-oracle",
+                "name": "SQL-Server-Oracle",
+                "settings": {
+                    "workbench.colorTheme": "TDAH Minimal - Gris/Bleu Pastel",
+                    "workbench.iconTheme": "Minimal",
+                    "editor.fontSize": 18,
+                    "editor.fontFamily": "Fira Code",
+                    "editor.minimap.enabled": false,
+                    "breadcrumbs.enabled": false,
+                    "extensions.ignoreRecommendations": true,
+                    "[sql]": { "editor.defaultFormatter": "ms-mssql.mssql", "editor.formatOnSave": true },
+                    "mssql.connections": [],
+                    "mssql.queryHistory.enabled": true,
+                    "mssql.queryHistory.limit": 50
+                },
+                "keybindings": [
+                    { "key": "ctrl+k ctrl+c", "command": "git.commit", "when": "scmProvider == git" },
+                    { "key": "ctrl+k ctrl+s", "command": "git.sync", "when": "scmProvider == git" },
+                    { "key": "ctrl+k ctrl+p", "command": "git.push", "when": "scmProvider == git" },
+                    { "key": "ctrl+g", "command": "git.openRepository" },
+                    { "key": "ctrl+k z", "command": "workbench.action.toggleZenMode" },
+                    { "key": "ctrl+k x", "command": "notifications.clearAll" },
+                    { "key": "ctrl+k u", "command": "workbench.action.openSettingsJson" },
+                    { "key": "ctrl+shift+f", "command": "workbench.action.findInFiles" },
+                    { "key": "ctrl+shift+e", "command": "workbench.view.explorer" },
+                    { "key": "ctrl+shift+g", "command": "workbench.view.scm" },
+                    { "key": "ctrl+shift+d", "command": "workbench.view.debug" },
+                    { "key": "ctrl+j", "command": "workbench.action.togglePanel" },
+                    { "key": "ctrl+k e", "command": "workbench.action.tasks.runTask", "args": "execute-query", "when": "editorLangId == sql" },
+                    { "key": "ctrl+k f", "command": "editor.action.formatDocument", "when": "editorLangId == sql" },
+                    { "key": "ctrl+k d", "command": "workbench.action.tasks.runTask", "args": "switch-database", "when": "editorLangId == sql" },
+                    { "key": "ctrl+k c", "command": "workbench.action.tasks.runTask", "args": "clear-results", "when": "editorLangId == sql" }
+                ],
+                "extensions": { "enabled": [ "ms-mssql.mssql", "cweijan.vscode-database-client2" ] }
+            }
+        ]
+    }
+}

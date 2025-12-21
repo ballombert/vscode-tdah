@@ -1,0 +1,26 @@
+{
+    "recommendations": [
+        "// === Jenkins & CI/CD ===",
+        "emilast.LogFileHighlighter",
+        "janjoerke.jenkins-pipeline-linter-connector",
+        "DontShaveTheYak.groovy-guru",
+        "stateful.runme",
+        "// === TDAH Core Extensions ===",
+        "n3rds-inc.pomodoro-timer-focus",
+        "johnpapa.vscode-peacock",
+        "gruntfuggly.todo-tree",
+        "alefragnani.bookmarks",
+        "alefragnani.project-manager",
+        "// === Task & Automation ===",
+        "spmeesseman.vscode-taskexplorer",
+        "seunlanlege.action-buttons",
+        "// === Test Explorer ===",
+        "hbenl.vscode-test-explorer",
+        "// === Git & Version Control ===",
+        "eamodio.gitlens",
+        "// === Code Quality ===",
+        "usernamehw.errorlens",
+        "esbenp.prettier-vscode"
+    ],
+    "unwantedRecommendations": []
+}

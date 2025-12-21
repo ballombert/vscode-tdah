@@ -1,0 +1,49 @@
+[
+  {
+    "key": "ctrl+k a",
+    "command": "workbench.action.tasks.runTask",
+    "args": "kubectl-apply",
+    "when": "editorLangId == yaml"
+  },
+  {
+    "key": "ctrl+k v",
+    "command": "workbench.action.tasks.runTask",
+    "args": "kubectl-get",
+    "when": "resourceScheme == file"
+  },
+  {
+    "key": "ctrl+k l",
+    "command": "workbench.action.tasks.runTask",
+    "args": "logs",
+    "when": "editorLangId == yaml || editorLangId == groovy"
+  },
+  {
+    "key": "ctrl+k d",
+    "command": "workbench.action.tasks.runTask",
+    "args": "helm-deploy",
+    "when": "editorLangId == yaml"
+  },
+  {
+    "key": "ctrl+k j",
+    "command": "workbench.action.tasks.runTask",
+    "args": "trigger-build",
+    "when": "resourceScheme == file"
+  },
+  {
+    "key": "ctrl+k x",
+    "command": "workbench.action.tasks.runTask",
+    "args": "abort-build",
+    "when": "resourceScheme == file"
+  },
+  {
+    "key": "ctrl+k s",
+    "command": "workbench.action.tasks.runTask",
+    "args": "build-status",
+    "when": "resourceScheme == file"
+  },
+  {
+    "key": "ctrl+k f",
+    "command": "editor.action.formatDocument",
+    "when": "editorLangId == yaml || editorLangId == groovy"
+  }
+]

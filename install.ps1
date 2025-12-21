@@ -7,14 +7,15 @@
 .DESCRIPTION
     Ce script consolidé remplace tous les scripts du dossier tools/ et offre:
     
-    INSTALLATION:
+    INSTALLATION (depuis profiles-source/*.code-profile):
     - Install        : Installation complète (profils + thèmes + fonts)
-    - InstallProfiles: Installe les profils TDAH/DeepFocus dans AppData
+    - InstallProfiles: Installe les profils depuis profiles-source/ vers AppData
     - InstallTheme   : Installe l'extension de thème TDAH
     - InstallFont    : Installe FiraCode Nerd Font
     
     DIAGNOSTIC:
     - Status         : Affiche l'état des profils et de la configuration
+    - ListSources    : Liste les profils disponibles dans profiles-source/
     - Verify         : Vérifie l'intégrité des profils
     - DumpProfiles   : Liste les profils enregistrés dans storage.json
     
@@ -50,6 +51,10 @@
     # Affiche l'état des profils
 
 .EXAMPLE
+    ./install.ps1 -Action ListSources
+    # Liste les profils disponibles dans profiles-source/
+
+.EXAMPLE
     ./install.ps1 -Action InstallProfiles -WhatIf
     # Prévisualise l'installation des profils sans les appliquer
 
@@ -66,7 +71,7 @@
 param(
     [ValidateSet(
         'Install', 'InstallProfiles', 'InstallTheme', 'InstallFont',
-        'Status', 'Verify', 'DumpProfiles',
+        'Status', 'ListSources', 'Verify', 'DumpProfiles',
         'Cleanup', 'UpdateStorage', 'RewriteUTF8',
         'Build', 'Uninstall', 'Help'
     )]
@@ -95,18 +100,18 @@ $ScriptRoot = $PSScriptRoot
 function Write-Step {
     param([string]$Message, [string]$Status = 'INFO')
     $color = switch ($Status) {
-        'INFO'    { 'Cyan' }
+        'INFO' { 'Cyan' }
         'SUCCESS' { 'Green' }
         'WARNING' { 'Yellow' }
-        'ERROR'   { 'Red' }
-        default   { 'White' }
+        'ERROR' { 'Red' }
+        default { 'White' }
     }
     $symbol = switch ($Status) {
-        'INFO'    { '→' }
+        'INFO' { '→' }
         'SUCCESS' { '✓' }
         'WARNING' { '!' }
-        'ERROR'   { '✗' }
-        default   { '•' }
+        'ERROR' { '✗' }
+        default { '•' }
     }
     Write-Host "[$symbol] " -ForegroundColor $color -NoNewline
     Write-Host $Message
@@ -135,8 +140,8 @@ function Get-VSCodeUserRoot {
     $platform = Get-OSPlatform
     switch ($platform) {
         'Windows' { return Join-Path $env:APPDATA (Join-Path $ProductName 'User') }
-        'macOS'   { return Join-Path $env:HOME "Library/Application Support/$ProductName/User" }
-        'Linux'   { return Join-Path $env:HOME ".config/$ProductName/User" }
+        'macOS' { return Join-Path $env:HOME "Library/Application Support/$ProductName/User" }
+        'Linux' { return Join-Path $env:HOME ".config/$ProductName/User" }
     }
 }
 
@@ -165,7 +170,8 @@ function Test-VSCodeRunning {
     $procName = if ($ProductName -eq 'Code - Insiders') { 'Code - Insiders' } else { 'Code' }
     try {
         return @(Get-Process -Name $procName -ErrorAction SilentlyContinue).Count -gt 0
-    } catch { return $false }
+    }
+    catch { return $false }
 }
 
 function Assert-VSCodeClosed {
@@ -177,118 +183,132 @@ function Assert-VSCodeClosed {
 }
 
 # ============================================================================
-# PROFILE CONTENT DEFINITIONS (ADR 0000 + 0002)
+# PROFILE SOURCE LOADING (from profiles-source/*.code-profile)
 # ============================================================================
 
-function Get-TDAHSettings {
-    return @{
-        # === FONT DIFFERENTIATION (ADR 0002) ===
-        "editor.fontFamily" = "'FiraCode Nerd Font', 'Fira Code', Consolas, monospace"
-        "editor.fontSize" = 18
-        "editor.fontWeight" = "500"
-        "editor.fontLigatures" = $true
-        "editor.lineHeight" = 1.5
-        "editor.letterSpacing" = 0.5
-        
-        "terminal.integrated.fontFamily" = "'Courier New', 'Liberation Mono', monospace"
-        "terminal.integrated.fontSize" = 14
-        "debug.console.fontFamily" = "'Courier New', 'Liberation Mono', monospace"
-        "debug.console.fontSize" = 13
-        "chat.editor.fontFamily" = "'Courier New', 'Liberation Mono', monospace"
-        "chat.editor.fontSize" = 13
-        
-        # === INTERFACE TDAH (ADR 0000) ===
-        "workbench.colorTheme" = "TDAH Minimal"
-        "workbench.iconTheme" = "Minimal"
-        "workbench.activityBar.visible" = $false
-        "workbench.statusBar.visible" = $false
-        "workbench.editor.showTabs" = "none"
-        "breadcrumbs.enabled" = $false
-        "editor.minimap.enabled" = $false
-        "editor.renderIndentGuides" = $false
-        "editor.hideCursorInOverviewRuler" = $true
-        "editor.rulers" = @()
-        "editor.renderWhitespace" = "none"
-        "editor.scrollBeyondLastLine" = $false
-        "editor.smoothScrolling" = $true
-        "editor.cursorBlinking" = "blink"
-        "editor.cursorStyle" = "line"
-        "editor.cursorWidth" = 2
-        
-        "editor.inlineSuggest.enabled" = $true
-        "editor.suggest.preview" = $false
-        "editor.suggest.showWords" = $false
-        
-        "editor.wordWrap" = "on"
-        "editor.wordWrapColumn" = 100
-        "editor.formatOnPaste" = $true
-        "editor.formatOnSave" = $true
-        "editor.codeActionsOnSave" = @{
-            "source.fixAll" = "explicit"
-            "source.organizeImports" = "explicit"
+function Get-SourceProfilesPath {
+    return Join-Path $ScriptRoot 'profiles-source'
+}
+
+function Get-AvailableProfiles {
+    <#
+    .SYNOPSIS
+        Liste les profils disponibles dans profiles-source/
+    #>
+    $archivePath = Get-SourceProfilesPath
+    $profiles = @()
+    
+    Get-ChildItem -Path $archivePath -Filter '*.code-profile' -ErrorAction SilentlyContinue | ForEach-Object {
+        $profileName = $_.BaseName
+        try {
+            $content = Get-Content -Raw -Path $_.FullName | ConvertFrom-Json
+            $profiles += [pscustomobject]@{
+                FileName       = $_.Name
+                Name           = if ($content.name) { $content.name } else { $profileName }
+                Location       = $profileName.ToLower() -replace '[^a-z0-9]', ''
+                Path           = $_.FullName
+                HasSettings    = $null -ne $content.settings
+                HasKeybindings = $null -ne $content.keybindings
+                HasExtensions  = $null -ne $content.extensions
+                ExtensionCount = if ($content.extensions.enabled) { @($content.extensions.enabled).Count } else { 0 }
+            }
         }
-        
-        "workbench.panel.defaultLocation" = "bottom"
-        "workbench.sideBar.location" = "left"
-        "workbench.editor.enablePreview" = $false
-        "workbench.editor.enablePreviewFromQuickOpen" = $false
-        "workbench.startupEditor" = "none"
-        "workbench.commandPalette.history" = 30
-        "workbench.commandPalette.preserveInput" = $true
-        
-        "workbench.colorCustomizations" = @{
-            "editorCursor.foreground" = "#89CFF0"
-            "editorCursor.background" = "#191919"
-            "editor.background" = "#191919"
-            "editor.foreground" = "#D0D0D0"
-            "editor.lineHighlightBackground" = "#252525"
-            "editorBracketMatch.border" = "#89CFF0"
-            "chat.requestBackground" = "#252525"
-            "chat.requestBorder" = "#89CFF050"
-            "outputView.background" = "#171717"
+        catch {
+            Write-Step "  Erreur lecture $($_.Name): $_" -Status 'WARNING'
         }
-        
-        "extensions.ignoreRecommendations" = $true
     }
+    
+    return $profiles
 }
 
-function Get-TDAHKeybindings {
-    return @(
-        @{ key = "alt+g c"; command = "git.commit"; when = "scmProvider == git" }
-        @{ key = "alt+g s"; command = "git.sync"; when = "scmProvider == git" }
-        @{ key = "alt+g p"; command = "git.push"; when = "scmProvider == git" }
-        @{ key = "alt+g o"; command = "git.openRepository" }
-        @{ key = "alt+s"; command = "workbench.action.toggleStatusbarVisibility" }
-        @{ key = "alt+a"; command = "workbench.action.toggleActivityBarVisibility" }
-        @{ key = "alt+t"; command = "workbench.action.selectTheme" }
-        @{ key = "ctrl+shift+alt+i"; command = "workbench.action.chat.openInNewWindow" }
-        @{ key = "alt+oem_comma"; command = "workbench.action.openSettingsJson" }
-        @{ key = "ctrl+k z"; command = "workbench.action.toggleZenMode" }
-        @{ key = "ctrl+k x"; command = "notifications.clearAll" }
-        @{ key = "ctrl+j"; command = "workbench.action.togglePanel" }
+function Import-ProfileFromSource {
+    <#
+    .SYNOPSIS
+        Importe un profil depuis un fichier .code-profile source
+    #>
+    param(
+        [string]$SourcePath,
+        [string]$TargetPath,
+        [string]$ProfileName
     )
+    
+    if (-not (Test-Path $SourcePath)) {
+        Write-Step "Source non trouvée: $SourcePath" -Status 'ERROR'
+        return $false
+    }
+    
+    try {
+        $content = Get-Content -Raw -Path $SourcePath | ConvertFrom-Json
+    }
+    catch {
+        Write-Step "Erreur JSON dans $SourcePath : $_" -Status 'ERROR'
+        return $false
+    }
+    
+    if (-not $script:WhatIf) {
+        New-Item -ItemType Directory -Path $TargetPath -Force | Out-Null
+        
+        # profile.json (métadonnées)
+        $profileMeta = @{ name = if ($ProfileName) { $ProfileName } elseif ($content.name) { $content.name } else { "Profile" } }
+        Write-JsonFile -FilePath (Join-Path $TargetPath 'profile.json') -Content $profileMeta
+        
+        # settings.json
+        if ($content.settings) {
+            Write-JsonFile -FilePath (Join-Path $TargetPath 'settings.json') -Content $content.settings
+        }
+        
+        # keybindings.json
+        if ($content.keybindings) {
+            Write-JsonFile -FilePath (Join-Path $TargetPath 'keybindings.json') -Content $content.keybindings
+        }
+        
+        # extensions.json (pour référence)
+        if ($content.extensions -and $content.extensions.enabled) {
+            $extContent = @{ recommendations = $content.extensions.enabled }
+            Write-JsonFile -FilePath (Join-Path $TargetPath 'extensions.json') -Content $extContent
+        }
+    }
+    
+    return $true
 }
 
-function Get-DeepFocusSettings {
-    $settings = Get-TDAHSettings
-    $settings["workbench.colorTheme"] = "TDAH Twilight Soft"
-    $settings["editor.fontSize"] = 20
-    $settings["editor.inlineSuggest.enabled"] = $false
-    $settings["editor.hover.enabled"] = $false
-    $settings["notifications.doNotDisturbMode"] = $true
-    return $settings
+function Get-DefaultSettings {
+    <#
+    .SYNOPSIS
+        Charge les settings par défaut depuis profiles-source/config/settings-default.json
+    #>
+    $settingsPath = Join-Path (Get-SourceProfilesPath) 'config\settings-default.json'
+    if (Test-Path $settingsPath) {
+        try {
+            return Get-Content -Raw -Path $settingsPath | ConvertFrom-Json -AsHashtable
+        }
+        catch {
+            Write-Step "Erreur lecture settings-default.json: $_" -Status 'WARNING'
+        }
+    }
+    return @{}
 }
 
 # ============================================================================
-# ACTION: INSTALL PROFILES (to AppData)
+# ACTION: INSTALL PROFILES (from profiles-source/ sources)
 # ============================================================================
+
+# Mapping: source file -> target folder + display name
+$Script:ProfileMapping = @{
+    'TDAH.code-profile'              = @{ Location = 'tdah'; Name = 'TDAH' }
+    'PowerShell-Core.code-profile'   = @{ Location = 'powershell'; Name = 'PowerShell-Core' }
+    'CSharp-Cake.code-profile'       = @{ Location = 'csharp'; Name = 'CSharp-Cake' }
+    'Helm-K8s.code-profile'          = @{ Location = 'helmk8s'; Name = 'Helm-K8s' }
+    'Jenkins.code-profile'           = @{ Location = 'jenkins'; Name = 'Jenkins' }
+    'SQL-Server-Oracle.code-profile' = @{ Location = 'sql'; Name = 'SQL-Server-Oracle' }
+}
 
 function Invoke-InstallProfiles {
     param([string]$ProductName)
     
     Write-Host ""
     Write-Host "╔════════════════════════════════════════════════════════════════╗" -ForegroundColor Magenta
-    Write-Host "║              Installation des profils TDAH                      ║" -ForegroundColor Magenta
+    Write-Host "║       Installation des profils depuis profiles-source/          ║" -ForegroundColor Magenta
     Write-Host "╚════════════════════════════════════════════════════════════════╝" -ForegroundColor Magenta
     Write-Host ""
     
@@ -296,14 +316,28 @@ function Invoke-InstallProfiles {
     $profilesRoot = Join-Path $userRoot 'profiles'
     $storagePath = Join-Path (Join-Path $userRoot 'globalStorage') 'storage.json'
     $backupRoot = Join-Path $userRoot ('backup-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+    $archivePath = Get-SourceProfilesPath
     
     Write-Step "Target: $userRoot"
+    Write-Step "Source: $archivePath"
     
     Assert-VSCodeClosed -ProductName $ProductName
     
     if (-not (Test-Path $userRoot)) {
         Write-Step "Dossier User non trouvé: $userRoot" -Status 'ERROR'
         exit 1
+    }
+    
+    if (-not (Test-Path $archivePath)) {
+        Write-Step "Dossier source non trouvé: $archivePath" -Status 'ERROR'
+        exit 1
+    }
+    
+    # List available source profiles
+    $sourceProfiles = Get-AvailableProfiles
+    Write-Step "Profils sources disponibles: $($sourceProfiles.Count)"
+    $sourceProfiles | ForEach-Object {
+        Write-Step "  - $($_.Name) ($($_.ExtensionCount) extensions)" -Status 'INFO'
     }
     
     # Backup
@@ -335,40 +369,45 @@ function Invoke-InstallProfiles {
                         }
                         Write-Step "  Renommé: $($_.Name) -> '$newName'" -Status 'SUCCESS'
                     }
-                } catch {
+                }
+                catch {
                     Write-Step "  Impossible de renommer $($_.Name): $_" -Status 'WARNING'
                 }
             }
         }
     }
     
-    # Create TDAH profile
-    Write-Step "Création du profil TDAH..."
-    $tdahPath = Join-Path $profilesRoot 'tdah'
-    if (-not $script:WhatIf) {
-        New-Item -ItemType Directory -Path $tdahPath -Force | Out-Null
-        Write-JsonFile -FilePath (Join-Path $tdahPath 'profile.json') -Content @{ name = "TDAH" }
-        Write-JsonFile -FilePath (Join-Path $tdahPath 'settings.json') -Content (Get-TDAHSettings)
-        Write-JsonFile -FilePath (Join-Path $tdahPath 'keybindings.json') -Content (Get-TDAHKeybindings)
-    }
-    Write-Step "Profil TDAH créé" -Status 'SUCCESS'
+    # Install profiles from sources
+    $installedProfiles = @()
     
-    # Create DeepFocus profile
-    Write-Step "Création du profil DeepFocus..."
-    $deepFocusPath = Join-Path $profilesRoot 'deepfocus'
-    if (-not $script:WhatIf) {
-        New-Item -ItemType Directory -Path $deepFocusPath -Force | Out-Null
-        Write-JsonFile -FilePath (Join-Path $deepFocusPath 'profile.json') -Content @{ name = "DeepFocus" }
-        Write-JsonFile -FilePath (Join-Path $deepFocusPath 'settings.json') -Content (Get-DeepFocusSettings)
-        Write-JsonFile -FilePath (Join-Path $deepFocusPath 'keybindings.json') -Content (Get-TDAHKeybindings)
+    foreach ($sourceFile in $Script:ProfileMapping.Keys) {
+        $sourcePath = Join-Path $archivePath $sourceFile
+        $mapping = $Script:ProfileMapping[$sourceFile]
+        $targetPath = Join-Path $profilesRoot $mapping.Location
+        $profileName = $mapping.Name
+        
+        if (Test-Path $sourcePath) {
+            Write-Step "Installation du profil $profileName depuis $sourceFile..."
+            $success = Import-ProfileFromSource -SourcePath $sourcePath -TargetPath $targetPath -ProfileName $profileName
+            if ($success) {
+                Write-Step "Profil $profileName créé" -Status 'SUCCESS'
+                $installedProfiles += [pscustomobject]@{ 
+                    location = $mapping.Location
+                    name     = $profileName 
+                }
+            }
+        }
+        else {
+            Write-Step "Source non trouvée: $sourceFile" -Status 'WARNING'
+        }
     }
-    Write-Step "Profil DeepFocus créé" -Status 'SUCCESS'
     
     # Update storage.json
     Write-Step "Mise à jour de storage.json..."
     if (Test-Path $storagePath) {
         $storage = Get-Content -Raw -Path $storagePath | ConvertFrom-Json
-    } else {
+    }
+    else {
         $storage = [pscustomobject]@{}
     }
     
@@ -377,11 +416,10 @@ function Invoke-InstallProfiles {
     }
     
     $existing = @($storage.userDataProfiles)
-    if (-not ($existing | Where-Object { $_.location -eq 'tdah' })) {
-        $existing += [pscustomobject]@{ location = 'tdah'; name = 'TDAH' }
-    }
-    if (-not ($existing | Where-Object { $_.location -eq 'deepfocus' })) {
-        $existing += [pscustomobject]@{ location = 'deepfocus'; name = 'DeepFocus' }
+    foreach ($profile in $installedProfiles) {
+        if (-not ($existing | Where-Object { $_.location -eq $profile.location })) {
+            $existing += $profile
+        }
     }
     $storage.userDataProfiles = $existing
     
@@ -389,6 +427,9 @@ function Invoke-InstallProfiles {
         Write-JsonFile -FilePath $storagePath -Content $storage
     }
     Write-Step "storage.json mis à jour avec $($existing.Count) profils" -Status 'SUCCESS'
+    
+    Write-Host ""
+    Write-Step "Résumé: $($installedProfiles.Count) profils installés depuis profiles-source/" -Status 'SUCCESS'
     
     if (-not $script:NoBackup -and -not $script:WhatIf) {
         Write-Step "Backup disponible: $backupRoot" -Status 'INFO'
@@ -428,13 +469,16 @@ function Invoke-Status {
                     Write-Host "    • $($_.name) " -NoNewline
                     Write-Host "($($_.location))" -ForegroundColor DarkGray
                 }
-            } else {
+            }
+            else {
                 Write-Step "Aucun profil dans storage.json" -Status 'WARNING'
             }
-        } catch {
+        }
+        catch {
             Write-Step "Erreur lecture storage.json: $_" -Status 'ERROR'
         }
-    } else {
+    }
+    else {
         Write-Step "storage.json non trouvé" -Status 'WARNING'
     }
     
@@ -455,7 +499,8 @@ function Invoke-Status {
                     try {
                         $meta = Get-Content -Raw $profileJson | ConvertFrom-Json
                         if ($meta.name) { $name = $meta.name }
-                    } catch {}
+                    }
+                    catch {}
                 }
                 
                 $hasSettings = if (Test-Path $settingsJson) { "✓" } else { "✗" }
@@ -464,10 +509,12 @@ function Invoke-Status {
                 Write-Host "    • $name " -NoNewline
                 Write-Host "[$hasSettings settings] [$hasKeybindings keybindings]" -ForegroundColor DarkGray
             }
-        } else {
+        }
+        else {
             Write-Step "Aucun dossier de profil" -Status 'WARNING'
         }
-    } else {
+    }
+    else {
         Write-Step "Dossier profiles/ non trouvé" -Status 'WARNING'
     }
     
@@ -479,12 +526,80 @@ function Invoke-Status {
             $extensions = & $vsCodeCmd --list-extensions 2>$null
             if ($extensions -match 'tdah') {
                 Write-Step "Extension TDAH installée" -Status 'SUCCESS'
-            } else {
+            }
+            else {
                 Write-Step "Extension TDAH non installée" -Status 'WARNING'
             }
-        } catch {
+        }
+        catch {
             Write-Step "Impossible de vérifier les extensions" -Status 'WARNING'
         }
+    }
+}
+
+# ============================================================================
+# ACTION: LIST SOURCES (from profiles-source/)
+# ============================================================================
+
+function Invoke-ListSources {
+    Write-Host ""
+    Write-Host "╔════════════════════════════════════════════════════════════════╗" -ForegroundColor Yellow
+    Write-Host "║        Profils sources disponibles dans profiles-source/         ║" -ForegroundColor Yellow
+    Write-Host "╚════════════════════════════════════════════════════════════════╝" -ForegroundColor Yellow
+    Write-Host ""
+    
+    $archivePath = Get-SourceProfilesPath
+    Write-Step "Source: $archivePath"
+    Write-Host ""
+    
+    if (-not (Test-Path $archivePath)) {
+        Write-Step "Dossier profiles-source/ non trouvé" -Status 'ERROR'
+        return
+    }
+    
+    $profiles = Get-AvailableProfiles
+    
+    if ($profiles.Count -eq 0) {
+        Write-Step "Aucun fichier .code-profile trouvé" -Status 'WARNING'
+        return
+    }
+    
+    Write-Step "$($profiles.Count) profils disponibles:" -Status 'SUCCESS'
+    Write-Host ""
+    
+    foreach ($profile in $profiles) {
+        $mapping = $Script:ProfileMapping[$profile.FileName]
+        $targetInfo = if ($mapping) { " → $($mapping.Location)/ ($($mapping.Name))" } else { " (non mappé)" }
+        
+        Write-Host "  " -NoNewline
+        Write-Host $profile.FileName -ForegroundColor Cyan -NoNewline
+        Write-Host $targetInfo -ForegroundColor DarkGray
+        
+        Write-Host "    Nom: " -NoNewline -ForegroundColor Gray
+        Write-Host $profile.Name
+        
+        Write-Host "    Settings: " -NoNewline -ForegroundColor Gray
+        Write-Host $(if ($profile.HasSettings) { "✓" } else { "✗" }) -ForegroundColor $(if ($profile.HasSettings) { "Green" } else { "Red" })
+        
+        Write-Host "    Keybindings: " -NoNewline -ForegroundColor Gray
+        Write-Host $(if ($profile.HasKeybindings) { "✓" } else { "✗" }) -ForegroundColor $(if ($profile.HasKeybindings) { "Green" } else { "Red" })
+        
+        Write-Host "    Extensions: " -NoNewline -ForegroundColor Gray
+        Write-Host "$($profile.ExtensionCount) extensions" -ForegroundColor $(if ($profile.ExtensionCount -gt 0) { "Green" } else { "Yellow" })
+        
+        Write-Host ""
+    }
+    
+    # Show mapping summary
+    Write-Host "Mapping vers AppData:"
+    foreach ($sourceFile in $Script:ProfileMapping.Keys) {
+        $mapping = $Script:ProfileMapping[$sourceFile]
+        $exists = $profiles | Where-Object { $_.FileName -eq $sourceFile }
+        $status = if ($exists) { "[✓]" } else { "[✗]" }
+        $color = if ($exists) { "Green" } else { "Red" }
+        
+        Write-Host "  $status " -NoNewline -ForegroundColor $color
+        Write-Host "$sourceFile → profiles/$($mapping.Location)/"
     }
 }
 
@@ -515,16 +630,17 @@ function Invoke-Verify {
             $name = $null
             if (Test-Path $meta) { try { $name = (Get-Content -Raw $meta | ConvertFrom-Json).name } catch {} }
             [pscustomobject]@{
-                Id = $_.Name
-                Name = $name
-                Settings = Test-Path (Join-Path $_.FullName 'settings.json')
+                Id          = $_.Name
+                Name        = $name
+                Settings    = Test-Path (Join-Path $_.FullName 'settings.json')
                 Keybindings = Test-Path (Join-Path $_.FullName 'keybindings.json')
             }
         }
         
         if ($profiles) {
             $profiles | Sort-Object Name | Format-Table -AutoSize
-        } else {
+        }
+        else {
             Write-Step "(aucun profil)" -Status 'WARNING'
         }
     }
@@ -549,7 +665,8 @@ function Invoke-DumpProfiles {
     
     try {
         $json = Get-Content -Raw -Path $storagePath | ConvertFrom-Json
-    } catch {
+    }
+    catch {
         Write-Step "Erreur JSON: $_" -Status 'ERROR'
         exit 1
     }
@@ -558,10 +675,12 @@ function Invoke-DumpProfiles {
         $items = @($json.userDataProfiles)
         if ($items) {
             $items | Select-Object name, location | Format-Table -AutoSize
-        } else {
+        }
+        else {
             Write-Step "(userDataProfiles vide)"
         }
-    } else {
+    }
+    else {
         Write-Step "(userDataProfiles absent)"
     }
 }
@@ -604,11 +723,13 @@ function Invoke-Cleanup {
                 try {
                     Remove-Item -Recurse -Force -Path $orphan.FullName
                     Write-Step "  Supprimé: $($orphan.Name)" -Status 'SUCCESS'
-                } catch {
+                }
+                catch {
                     Write-Step "  Échec suppression $($orphan.Name): $_" -Status 'ERROR'
                 }
             }
-        } else {
+        }
+        else {
             Write-Step "[WhatIf] Utilisez sans -WhatIf pour supprimer"
         }
     }
@@ -656,7 +777,8 @@ function Invoke-UpdateStorage {
                 if ($meta.name) {
                     $entries += [pscustomobject]@{ location = $_.Name; name = $meta.name }
                 }
-            } catch {}
+            }
+            catch {}
         }
     }
     
@@ -674,7 +796,8 @@ function Invoke-UpdateStorage {
     
     if ($script:Replace) {
         $storage.userDataProfiles = $entries
-    } else {
+    }
+    else {
         $map = @{}
         foreach ($e in $existing) { $map[$e.location] = $e }
         foreach ($e in $entries) { if (-not $map.ContainsKey($e.location)) { $existing += $e } }
@@ -750,7 +873,8 @@ function Invoke-Build {
             $null = $jsonContent | ConvertFrom-Json
             Write-Step "  ✓ $($themeFile.Name)" -Status 'SUCCESS'
             $validCount++
-        } catch {
+        }
+        catch {
             Write-Step "  ✗ $($themeFile.Name): $_" -Status 'ERROR'
         }
     }
@@ -785,7 +909,8 @@ function Invoke-InstallTheme {
             Write-Step "Extension installée" -Status 'SUCCESS'
             return $true
         }
-    } catch {}
+    }
+    catch {}
     
     # Try VSIX
     $vsixFile = Get-ChildItem -Path $extensionPath -Filter '*.vsix' -ErrorAction SilentlyContinue | Select-Object -First 1
@@ -796,7 +921,8 @@ function Invoke-InstallTheme {
                 Write-Step "Extension installée depuis VSIX" -Status 'SUCCESS'
                 return $true
             }
-        } catch {}
+        }
+        catch {}
     }
     
     Write-Step "Installation manuelle requise: code --install-extension .\tdah-extension" -Status 'WARNING'
@@ -963,8 +1089,10 @@ switch ($Action) {
         Write-Host "║                    Installation terminée!                       ║" -ForegroundColor Green
         Write-Host "╚════════════════════════════════════════════════════════════════╝" -ForegroundColor Green
         Write-Host ""
-        Write-Step "Profils créés: TDAH, DeepFocus" -Status 'SUCCESS'
+        Write-Step "Profils créés: TDAH (défaut), DeepFocus, Twilight, DevOps" -Status 'SUCCESS'
+        Write-Step "TDAH est le profil par défaut recommandé" -Status 'INFO'
         Write-Step "Activez un profil: Ctrl+Shift+P → 'Profiles: Switch Profile'" -Status 'INFO'
+        Write-Step "Raccourcis TDAH: Alt+G (Git), Alt+S/A/T (Interface), Alt+F (Focus)" -Status 'INFO'
     }
     
     'InstallProfiles' {
@@ -975,7 +1103,8 @@ switch ($Action) {
         $vsCodeCmd = Get-VSCodeCommand -ProductName $script:TargetProduct
         if ($vsCodeCmd) {
             Invoke-InstallTheme -VSCodeCmd $vsCodeCmd
-        } else {
+        }
+        else {
             Write-Step "Commande VS Code non trouvée" -Status 'ERROR'
         }
     }
@@ -986,6 +1115,10 @@ switch ($Action) {
     
     'Status' {
         Invoke-Status -ProductName $script:TargetProduct
+    }
+    
+    'ListSources' {
+        Invoke-ListSources
     }
     
     'Verify' {

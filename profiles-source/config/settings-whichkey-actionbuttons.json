@@ -1,0 +1,161 @@
+{
+  "// ══════════════════════════════════════════════════════════════════════": "",
+  "// WHICH KEY CONFIGURATION - Menu hiérarchique des raccourcis (750ms)": "",
+  "// ══════════════════════════════════════════════════════════════════════": "",
+  "whichkey.delay": 750,
+  "whichkey.sortOrder": "alphabetically",
+  "whichkey.showIcons": true,
+  "whichkey.bindings": [
+    {
+      "key": "g",
+      "name": "Git",
+      "type": "bindings",
+      "bindings": [
+        {
+          "key": "c",
+          "name": "Commit",
+          "type": "command",
+          "command": "git.commit"
+        },
+        {
+          "key": "s",
+          "name": "Sync",
+          "type": "command",
+          "command": "git.sync"
+        },
+        {
+          "key": "p",
+          "name": "Push",
+          "type": "command",
+          "command": "git.push"
+        },
+        {
+          "key": "o",
+          "name": "Open Repository",
+          "type": "command",
+          "command": "git.openRepository"
+        }
+      ]
+    },
+    {
+      "key": "t",
+      "name": "Tasks",
+      "type": "bindings",
+      "bindings": [
+        {
+          "key": "r",
+          "name": "Run Task",
+          "type": "command",
+          "command": "workbench.action.tasks.runTask"
+        },
+        {
+          "key": "l",
+          "name": "List Tasks",
+          "type": "command",
+          "command": "workbench.action.tasks.showTasks"
+        }
+      ]
+    },
+    {
+      "key": "n",
+      "name": "Navigation",
+      "type": "bindings",
+      "bindings": [
+        {
+          "key": "e",
+          "name": "Explorer",
+          "type": "command",
+          "command": "workbench.view.explorer"
+        },
+        {
+          "key": "g",
+          "name": "Git/SCM",
+          "type": "command",
+          "command": "workbench.view.scm"
+        },
+        {
+          "key": "d",
+          "name": "Debug",
+          "type": "command",
+          "command": "workbench.view.debug"
+        },
+        {
+          "key": "f",
+          "name": "Find in Files",
+          "type": "command",
+          "command": "workbench.action.findInFiles"
+        }
+      ]
+    },
+    {
+      "key": "x",
+      "name": "Utility",
+      "type": "bindings",
+      "bindings": [
+        {
+          "key": "c",
+          "name": "Clear Notifications",
+          "type": "command",
+          "command": "notifications.clearAll"
+        },
+        {
+          "key": "u",
+          "name": "Open Settings JSON",
+          "type": "command",
+          "command": "workbench.action.openSettingsJson"
+        }
+      ]
+    },
+    {
+      "key": "z",
+      "name": "Zen Mode (Focus)",
+      "type": "command",
+      "command": "workbench.action.toggleZenMode"
+    },
+    {
+      "key": "f",
+      "name": "Format Document",
+      "type": "command",
+      "command": "editor.action.formatDocument"
+    }
+  ],
+  "// ══════════════════════════════════════════════════════════════════════": "",
+  "// ACTION BUTTONS - Boutons dans la status bar (alignés à droite)": "",
+  "// ══════════════════════════════════════════════════════════════════════": "",
+  "actionButtons": {
+    "defaultColor": "#89CFF0",
+    "reloadButton": null,
+    "commands": [
+      {
+        "name": "📋 Shortcuts",
+        "color": "#89CFF0",
+        "singleInstance": true,
+        "command": "markdown.showPreview",
+        "args": {
+          "uri": "file:///c:/WORK/Personal/Profiles/docs/SHORTCUTS-CHEATSHEET.md"
+        },
+        "alignment": "right",
+        "priority": 3,
+        "tooltip": "Ouvre l'aide-mémoire des raccourcis"
+      },
+      {
+        "name": "🎯 Focus",
+        "color": "#FFD700",
+        "singleInstance": true,
+        "command": "workbench.action.toggleZenMode",
+        "alignment": "right",
+        "priority": 2,
+        "tooltip": "Active/Désactive le mode Focus (Zen Mode)"
+      },
+      {
+        "name": "👤 Profile",
+        "color": "#89CFF0",
+        "singleInstance": true,
+        "command": "workbench.actions.showProfileMenu",
+        "alignment": "right",
+        "priority": 1,
+        "tooltip": "Ouvre le menu des profiles VS Code"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "recommendations": [
+    "// === Kubernetes & Container Orchestration ===",
+    "ms-kubernetes-tools.vscode-kubernetes-tools",
+    "ms-azuretools.vscode-docker",
+    "redhat.vscode-yaml",
+    "tim-koehler.helm-intellisense",
+    "// === CI/CD Jenkins ===",
+    "emilast.LogFileHighlighter",
+    "janjoerke.jenkins-pipeline-linter-connector",
+    "DontShaveTheYak.groovy-guru",
+    "// === DevOps Utilities ===",
+    "stateful.runme",
+    "// === Recommandées ===",
+    "kennylong.kubernetes-yaml-formatter"
+  ],
+  "unwantedRecommendations": [
+    "HashiCorp.terraform"
+  ]
+}

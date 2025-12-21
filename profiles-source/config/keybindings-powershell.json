@@ -21,7 +21,7 @@
     "when": "editorLangId == powershell"
   },
   {
-    "key": "ctrl+k l",
+    "key": "ctrl+k p",
     "command": "workbench.action.togglePanel",
     "when": "editorLangId == powershell"
   }

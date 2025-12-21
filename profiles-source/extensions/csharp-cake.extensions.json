@@ -1,0 +1,28 @@
+{
+    "recommendations": [
+        "// === C# / .NET Core ===",
+        "ms-dotnettools.csharp",
+        "ms-dotnettools.csdevkit",
+        "cake-build.cake-vscode",
+        "jmrog.vscode-nuget-package-manager",
+        "formulahendry.dotnet-test-explorer",
+        "kreativ-software.csharpextensions",
+        "// === TDAH Core Extensions ===",
+        "n3rds-inc.pomodoro-timer-focus",
+        "johnpapa.vscode-peacock",
+        "gruntfuggly.todo-tree",
+        "alefragnani.bookmarks",
+        "alefragnani.project-manager",
+        "// === Task & Automation ===",
+        "spmeesseman.vscode-taskexplorer",
+        "seunlanlege.action-buttons",
+        "// === Test Explorer ===",
+        "hbenl.vscode-test-explorer",
+        "// === Git & Version Control ===",
+        "eamodio.gitlens",
+        "// === Code Quality ===",
+        "usernamehw.errorlens",
+        "esbenp.prettier-vscode"
+    ],
+    "unwantedRecommendations": []
+}

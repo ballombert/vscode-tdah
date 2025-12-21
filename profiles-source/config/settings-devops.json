@@ -1,0 +1,26 @@
+{
+  "// === DevOps Profile - Fusion Helm-K8s + Jenkins ===": "",
+  "workbench.welcomePage.walkthroughs.enabled": false,
+  "extensions.ignoreRecommendations": true,
+  "// === YAML (Kubernetes, Helm) ===": "",
+  "[yaml]": {
+    "editor.defaultFormatter": "kennylong.kubernetes-yaml-formatter",
+    "editor.formatOnSave": true
+  },
+  "// === Dockerfile ===": "",
+  "[dockerfile]": {
+    "editor.defaultFormatter": "ms-azuretools.vscode-docker"
+  },
+  "// === Groovy (Jenkins pipelines) ===": "",
+  "[groovy]": {
+    "editor.defaultFormatter": null,
+    "editor.formatOnSave": true
+  },
+  "// === Logs (Jenkins) ===": "",
+  "[log]": {
+    "editor.wordWrap": "on",
+    "editor.formatOnSave": false
+  },
+  "// === Terminal ===": "",
+  "terminal.integrated.scrollback": 5000
+}

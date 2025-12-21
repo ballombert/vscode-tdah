@@ -5,11 +5,32 @@ Configuration professionnelle et minimaliste pour VS Code adaptée aux profils T
 ## 🎯 Objectif
 
 Fournir une configuration VS Code optimisée pour :
-- **Réduire la charge cognitive** - Interface épurée, focus sur le code
-- **Minimiser les distractions** - ActivityBar/StatusBar/Tabs cachés
+- **Réduire la charge cognitive** - Interface ultra-épurée, Activity Bar en haut
+- **Minimiser les distractions** - Menu compact, onglets limités à 6
 - **Améliorer la lisibilité** - Palette Monochrome+, fonts différenciées
-- **Faciliter la navigation** - Raccourcis clavier intuitifs (`Alt+G`, `Alt+S/A/T`)
+- **Faciliter la navigation** - Raccourcis clavier intuitifs (`Alt+F`, `Alt+T`)
 - **Synchroniser entre machines** - Settings Sync Microsoft natif
+
+## 🖥️ Interface Minimaliste TDAH (ADR-0006)
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ [📁] [🔍] [⚙️] [🔀]  │  🔍 Command Center / Recherche                   │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│                           ÉDITEUR                                       │
+│                      (Espace maximisé)                                  │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────┤
+│  Terminal / Panel (toggle: Ctrl+J)                                      │
+├─────────────────────────────────────────────────────────────────────────┤
+```
+
+**Caractéristiques :**
+- **Activity Bar en haut** - Intégrée avec Command Center et recherche
+- **Menu compact** - Accessible via `Alt`, invisible par défaut
+- **Onglets multiples** - Limité à 6 pour réduire la surcharge cognitive
+- **Layout Control désactivé** - Moins de boutons inutiles
 
 ## 📋 Contenu
 
@@ -23,7 +44,10 @@ Fournir une configuration VS Code optimisée pour :
 │   ├── 0000-tdah-config-plan-historical.md
 │   ├── 0001-settings-sync-adoption.md
 │   ├── 0002-font-differentiation.md
-│   └── 0003-script-consolidation.md
+│   ├── 0003-script-consolidation.md
+│   ├── 0004-tdah-extensions-strategy.md
+│   ├── 0005-extensions-profiles-deepfocus.md
+│   └── 0006-minimal-ui-inheritance.md   # Interface minimaliste et héritage
 ├── tdah-extension/                      # Extension VS Code avec thèmes
 │   ├── package.json
 │   ├── themes/
@@ -31,7 +55,16 @@ Fournir une configuration VS Code optimisée pour :
 │   │   ├── tdah-twilight-soft-color-theme.json
 │   │   └── tdah-twilight-hard-color-theme.json
 │   └── tdah-theme-minimal-1.1.0.vsix
-└── tools/                               # Dossier de travail vide (scripts consolidés)
+├── profiles-source/                     # Profils et configurations
+│   ├── TDAH.code-profile               # Profil BASE (UI minimale complète)
+│   ├── PowerShell-Core.code-profile    # Extensions PowerShell seulement
+│   ├── CSharp-Cake.code-profile        # Extensions C# seulement
+│   ├── Helm-K8s.code-profile           # Extensions K8s seulement
+│   ├── Jenkins.code-profile            # Extensions Jenkins seulement
+│   ├── SQL-Server-Oracle.code-profile  # Extensions SQL seulement
+│   ├── config/                          # Settings et keybindings de référence
+│   └── extensions/                      # Extensions recommandées par profil
+└── tools/                               # Scripts utilitaires
 ```
 
 ## 🚀 Installation Rapide
@@ -58,6 +91,9 @@ cd C:\chemin\vers\Profiles
 # Afficher l'état des profils
 ./install.ps1 -Action Status
 
+# Lister les profils sources dans profiles-source/
+./install.ps1 -Action ListSources
+
 # Installer les profils dans AppData (prévisualisation)
 ./install.ps1 -Action InstallProfiles -WhatIf
 
@@ -71,6 +107,26 @@ cd C:\chemin\vers\Profiles
 ./install.ps1 -Action Verify
 ```
 
+## 🏗️ Architecture d'Héritage des Profils (ADR-0006)
+
+Le profil **TDAH.code-profile** est le profil BASE avec l'UI minimaliste complète.
+Les profils métiers contiennent UNIQUEMENT leurs extensions et settings spécifiques.
+
+```
+TDAH.code-profile (BASE)              → UI minimale + Extensions Core + Keybindings communs
+├── PowerShell-Core.code-profile     → +3 extensions PowerShell + settings PS
+├── CSharp-Cake.code-profile         → +6 extensions C# + settings C#
+├── Helm-K8s.code-profile            → +7 extensions K8s + settings YAML
+├── Jenkins.code-profile             → +4 extensions Jenkins + settings Groovy
+└── SQL-Server-Oracle.code-profile   → +7 extensions SQL + settings SQL
+```
+
+**Avantages :**
+- ✅ Un seul endroit pour les settings TDAH (profil BASE)
+- ✅ Profils métiers ultra-légers (~30 lignes au lieu de 180)
+- ✅ Maintenance simplifiée
+- ✅ Extensions spécifiques par domaine uniquement
+
 ## 📚 Documentations
 
 ### ADR (Architecture Decision Records)
@@ -79,22 +135,32 @@ cd C:\chemin\vers\Profiles
   - Profils : TDAH (quotidien), DeepFocus (concentration)
   - Thèmes : Minimal, Twilight Soft, Twilight Hard
   - Palette Monochrome+ (gris clair + bleu pastel)
-  - Raccourcis Git (`Alt+G`), raccourcis TDAH (`Alt+S/A/T`)
 
 - **[ADR 0001](docs/adr/0001-settings-sync-adoption.md)** - Settings Sync Microsoft
   - Adoption de Settings Sync comme principal système de sync
-  - Réduction des scripts de maintenance
   - Support multi-machines automatique
 
 - **[ADR 0002](docs/adr/0002-font-differentiation.md)** - Différenciation Humain vs Machine
   - Code (humain) : `FiraCode Nerd Font` avec ligatures
   - Terminal/Output/Chat (machine) : `Courier New` classique
-  - Réduction de la charge cognitive
 
 - **[ADR 0003](docs/adr/0003-script-consolidation.md)** - Consolidation des scripts
   - Un seul fichier `install.ps1` pour tout
-  - Système d'actions unifié
   - Encodage UTF-8 sans BOM garanti
+
+- **[ADR 0004](docs/adr/0004-tdah-extensions-strategy.md)** - Stratégie des Extensions TDAH
+  - Extensions universelles TDAH (Pomodoro, Peacock, Todo Tree, etc.)
+  - Principes d'ergothérapie numérique
+
+- **[ADR 0005](docs/adr/0005-extensions-profiles-deepfocus.md)** - Extensions et DeepFocus
+  - Extensions par profil métier (C#, PowerShell, SQL, etc.)
+  - Raccourcis DeepFocus (`Alt+F`) et Theme Switch (`Alt+T`)
+
+- **[ADR 0006](docs/adr/0006-minimal-ui-inheritance.md)** - Interface Minimaliste et Héritage ⭐ NOUVEAU
+  - Activity Bar en haut avec Command Center
+  - Menu compact (invisible par défaut)
+  - Architecture d'héritage des profils
+  - Profils métiers allégés (~85% de code en moins)
 
 ### Import Manuel
 
@@ -115,9 +181,12 @@ Pour importer manuellement les profils : voir [IMPORT-MANUAL.md](IMPORT-MANUAL.m
 
 | Raccourci | Action |
 |-----------|--------|
+| `Alt+F` | **DeepFocus** - Toggle Zen Mode (concentration maximale) |
+| `Alt+T` | Select Theme (Minimal/Twilight Soft/Twilight Hard) |
+| `Alt+1` | Focus Terminal |
+| `Alt+2` | Focus Editor |
 | `Alt+S` | Toggle Status Bar |
 | `Alt+A` | Toggle Activity Bar |
-| `Alt+T` | Select Theme (Twilight Minimal/Soft/Hard) |
 | `Ctrl+Shift+Alt+I` | Copilot Chat en nouvelle fenêtre |
 | `Alt+,` | Open Settings (JSON) |
 
@@ -132,24 +201,44 @@ Pour importer manuellement les profils : voir [IMPORT-MANUAL.md](IMPORT-MANUAL.m
 
 ## 🎨 Profils Disponibles
 
-### TDAH (Défaut)
+### Default (TDAH)
 - **Thème** : TDAH Minimal (Monochrome+)
-- **Interface** : ActivityBar/StatusBar/Tabs cachés
-- **Fonts** : FiraCode (code) / Courier New (terminal)
-- **Usage** : Quotidien, flexible
+- **Interface** : Optimisée TDAH (tabs limités à 5, dimUnfocused)
+- **Fonts** : FiraCode (code) / Courier New (terminal/chat)
+- **Extensions** : Pomodoro, Peacock, Todo Tree, Task Explorer, etc.
+- **Usage** : Quotidien, base pour tous les profils
 
-### DeepFocus
+### C#-Cake
+- **Base** : Default + extensions .NET
+- **Extensions spécifiques** : C# Dev Kit, Cake, NuGet, .NET Test Explorer
+- **Usage** : Développement C# et scripts Cake
+
+### PowerShell-Core
+- **Base** : Default + extensions PowerShell
+- **Extensions spécifiques** : PowerShell, Pester Test, Inline Values
+- **Usage** : Scripts et modules PowerShell
+
+### Helm-K8s
+- **Base** : Default + extensions Kubernetes/DevOps
+- **Extensions spécifiques** : Kubernetes Tools, Docker, YAML, Terraform, Runme
+- **Usage** : Infrastructure as Code, Kubernetes, CI/CD
+
+### Jenkins
+- **Base** : Default + extensions CI/CD
+- **Extensions spécifiques** : Log Highlighter, Jenkins Linter, Groovy Guru, Runme
+- **Usage** : Pipelines Jenkins, logs CI/CD
+
+### SQL-Server-Oracle
+- **Base** : Default + extensions bases de données
+- **Extensions spécifiques** : MSSQL, SQL Projects, Oracle, Rainbow CSV, ERD Editor
+- **Usage** : Requêtes SQL, modélisation BDD
+
+### DeepFocus (Mode Concentration)
 - **Thème** : TDAH Twilight Soft (focus renforcé)
 - **Interface** : TDAH + Copilot inline désactivé
 - **Notifications** : Toutes désactivées
 - **Font size** : 20px (meilleure lisibilité)
 - **Usage** : Sessions de concentration intense
-
-### Anciens Profils (Conservés avec "(old)")
-- SQL-Server-Oracle (old)
-- C#-Cake (old)
-- PowerShell-Core (old)
-- Test (old)
 
 ## 🎨 Thèmes
 

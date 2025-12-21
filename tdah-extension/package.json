@@ -1,8 +1,8 @@
 {
     "name": "tdah-theme-minimal",
     "displayName": "TDAH Minimal - Gris/Bleu Pastel",
-    "description": "Theme minimaliste gris/bleu pastel pour TDAH",
-    "version": "1.1.0",
+    "description": "Theme minimaliste gris/bleu pastel pour TDAH avec walkthrough interactif",
+    "version": "1.2.0",
     "publisher": "tdah",
     "license": "MIT",
     "icon": "icon.png",
@@ -178,20 +178,102 @@
                     }
                 },
                 "keybindings": [
-                    { "key": "ctrl+k ctrl+c", "command": "git.commit", "when": "scmProvider == git" },
-                    { "key": "ctrl+k ctrl+s", "command": "git.sync", "when": "scmProvider == git" },
-                    { "key": "ctrl+k ctrl+p", "command": "git.push", "when": "scmProvider == git" },
-                    { "key": "ctrl+g", "command": "git.openRepository" },
-                    { "key": "ctrl+k z", "command": "workbench.action.toggleZenMode" },
-                    { "key": "ctrl+k x", "command": "notifications.clearAll" },
-                    { "key": "ctrl+k u", "command": "workbench.action.openSettingsJson" },
-                    { "key": "ctrl+shift+f", "command": "workbench.action.findInFiles" },
-                    { "key": "ctrl+shift+e", "command": "workbench.view.explorer" },
-                    { "key": "ctrl+shift+g", "command": "workbench.view.scm" },
-                    { "key": "ctrl+shift+d", "command": "workbench.view.debug" },
-                    { "key": "ctrl+j", "command": "workbench.action.togglePanel" }
+                    {
+                        "key": "alt+g c",
+                        "command": "git.commit",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g s",
+                        "command": "git.sync",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g p",
+                        "command": "git.push",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g u",
+                        "command": "git.pull",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g o",
+                        "command": "git.openRepository"
+                    },
+                    {
+                        "key": "alt+g b",
+                        "command": "git.checkout",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g l",
+                        "command": "git.viewHistory",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+s",
+                        "command": "workbench.action.toggleStatusbarVisibility"
+                    },
+                    {
+                        "key": "alt+a",
+                        "command": "workbench.action.toggleActivityBarVisibility"
+                    },
+                    {
+                        "key": "alt+t",
+                        "command": "workbench.action.selectTheme"
+                    },
+                    {
+                        "key": "alt+h",
+                        "command": "workbench.action.closeAllEditors"
+                    },
+                    {
+                        "key": "alt+f",
+                        "command": "workbench.action.toggleZenMode"
+                    },
+                    {
+                        "key": "alt+p",
+                        "command": "workbench.action.showCommands"
+                    },
+                    {
+                        "key": "alt+e",
+                        "command": "workbench.view.explorer"
+                    },
+                    {
+                        "key": "alt+r",
+                        "command": "workbench.action.reloadWindow"
+                    },
+                    {
+                        "key": "alt+m",
+                        "command": "editor.action.toggleMinimap"
+                    },
+                    {
+                        "key": "ctrl+k z",
+                        "command": "workbench.action.toggleZenMode"
+                    },
+                    {
+                        "key": "ctrl+k x",
+                        "command": "notifications.clearAll"
+                    },
+                    {
+                        "key": "alt+oem_comma",
+                        "command": "workbench.action.openSettingsJson"
+                    },
+                    {
+                        "key": "ctrl+j",
+                        "command": "workbench.action.togglePanel"
+                    }
                 ],
-                "extensions": { "enabled": [] }
+                "extensions": {
+                    "enabled": [
+                        "usernamehw.errorlens",
+                        "aaron-bond.better-comments",
+                        "wayou.vscode-todo-highlight",
+                        "eamodio.gitlens",
+                        "esbenp.prettier-vscode"
+                    ]
+                }
             },
             {
                 "id": "tdah.csharp-cake",
@@ -206,27 +288,112 @@
                     "extensions.ignoreRecommendations": true,
                     "omnisharp.enableRoslynAnalyzers": true,
                     "omnisharp.enableEditorConfigSupport": true,
-                    "[csharp]": { "editor.defaultFormatter": "ms-dotnettools.csharp", "editor.formatOnSave": true },
-                    "[cake]": { "editor.defaultFormatter": "cake-build.cake-vscode", "editor.formatOnSave": true }
+                    "[csharp]": {
+                        "editor.defaultFormatter": "ms-dotnettools.csharp",
+                        "editor.formatOnSave": true
+                    },
+                    "[cake]": {
+                        "editor.defaultFormatter": "cake-build.cake-vscode",
+                        "editor.formatOnSave": true
+                    }
                 },
                 "keybindings": [
-                    { "key": "ctrl+k ctrl+c", "command": "git.commit", "when": "scmProvider == git" },
-                    { "key": "ctrl+k ctrl+s", "command": "git.sync", "when": "scmProvider == git" },
-                    { "key": "ctrl+k ctrl+p", "command": "git.push", "when": "scmProvider == git" },
-                    { "key": "ctrl+g", "command": "git.openRepository" },
-                    { "key": "ctrl+k z", "command": "workbench.action.toggleZenMode" },
-                    { "key": "ctrl+k x", "command": "notifications.clearAll" },
-                    { "key": "ctrl+k u", "command": "workbench.action.openSettingsJson" },
-                    { "key": "ctrl+shift+f", "command": "workbench.action.findInFiles" },
-                    { "key": "ctrl+shift+e", "command": "workbench.view.explorer" },
-                    { "key": "ctrl+shift+g", "command": "workbench.view.scm" },
-                    { "key": "ctrl+shift+d", "command": "workbench.view.debug" },
-                    { "key": "ctrl+j", "command": "workbench.action.togglePanel" },
-                    { "key": "ctrl+k b", "command": "workbench.action.tasks.runTask", "args": "build", "when": "editorLangId == csharp" },
-                    { "key": "ctrl+k r", "command": "workbench.action.tasks.runTask", "args": "run", "when": "editorLangId == csharp" },
-                    { "key": "ctrl+k t", "command": "workbench.action.tasks.runTask", "args": "test", "when": "editorLangId == csharp" },
-                    { "key": "ctrl+k d", "command": "workbench.action.debug.start", "when": "!inDebugMode && editorLangId == csharp" },
-                    { "key": "ctrl+k f", "command": "editor.action.formatDocument", "when": "editorLangId == csharp" }
+                    {
+                        "key": "alt+g c",
+                        "command": "git.commit",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g s",
+                        "command": "git.sync",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g p",
+                        "command": "git.push",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g u",
+                        "command": "git.pull",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g o",
+                        "command": "git.openRepository"
+                    },
+                    {
+                        "key": "alt+s",
+                        "command": "workbench.action.toggleStatusbarVisibility"
+                    },
+                    {
+                        "key": "alt+a",
+                        "command": "workbench.action.toggleActivityBarVisibility"
+                    },
+                    {
+                        "key": "alt+t",
+                        "command": "workbench.action.selectTheme"
+                    },
+                    {
+                        "key": "alt+h",
+                        "command": "workbench.action.closeAllEditors"
+                    },
+                    {
+                        "key": "alt+f",
+                        "command": "workbench.action.toggleZenMode"
+                    },
+                    {
+                        "key": "alt+p",
+                        "command": "workbench.action.showCommands"
+                    },
+                    {
+                        "key": "alt+e",
+                        "command": "workbench.view.explorer"
+                    },
+                    {
+                        "key": "alt+m",
+                        "command": "editor.action.toggleMinimap"
+                    },
+                    {
+                        "key": "ctrl+k z",
+                        "command": "workbench.action.toggleZenMode"
+                    },
+                    {
+                        "key": "ctrl+k x",
+                        "command": "notifications.clearAll"
+                    },
+                    {
+                        "key": "ctrl+j",
+                        "command": "workbench.action.togglePanel"
+                    },
+                    {
+                        "key": "alt+c b",
+                        "command": "workbench.action.tasks.runTask",
+                        "args": "build",
+                        "when": "editorLangId == csharp"
+                    },
+                    {
+                        "key": "alt+c r",
+                        "command": "workbench.action.tasks.runTask",
+                        "args": "run",
+                        "when": "editorLangId == csharp"
+                    },
+                    {
+                        "key": "alt+c t",
+                        "command": "workbench.action.tasks.runTask",
+                        "args": "test",
+                        "when": "editorLangId == csharp"
+                    },
+                    {
+                        "key": "alt+c d",
+                        "command": "workbench.action.debug.start",
+                        "when": "!inDebugMode && editorLangId == csharp"
+                    },
+                    {
+                        "key": "alt+c f",
+                        "command": "editor.action.formatDocument",
+                        "when": "editorLangId == csharp"
+                    }
                 ],
                 "extensions": {
                     "enabled": [
@@ -247,27 +414,112 @@
                     "editor.minimap.enabled": false,
                     "breadcrumbs.enabled": false,
                     "extensions.ignoreRecommendations": true,
-                    "[yaml]": { "editor.defaultFormatter": "esbenp.prettier-vscode", "editor.formatOnSave": true },
-                    "[dockerfile]": { "editor.defaultFormatter": "ms-azuretools.vscode-docker" }
+                    "[yaml]": {
+                        "editor.defaultFormatter": "esbenp.prettier-vscode",
+                        "editor.formatOnSave": true
+                    },
+                    "[dockerfile]": {
+                        "editor.defaultFormatter": "ms-azuretools.vscode-docker"
+                    }
                 },
                 "keybindings": [
-                    { "key": "ctrl+k ctrl+c", "command": "git.commit", "when": "scmProvider == git" },
-                    { "key": "ctrl+k ctrl+s", "command": "git.sync", "when": "scmProvider == git" },
-                    { "key": "ctrl+k ctrl+p", "command": "git.push", "when": "scmProvider == git" },
-                    { "key": "ctrl+g", "command": "git.openRepository" },
-                    { "key": "ctrl+k z", "command": "workbench.action.toggleZenMode" },
-                    { "key": "ctrl+k x", "command": "notifications.clearAll" },
-                    { "key": "ctrl+k u", "command": "workbench.action.openSettingsJson" },
-                    { "key": "ctrl+shift+f", "command": "workbench.action.findInFiles" },
-                    { "key": "ctrl+shift+e", "command": "workbench.view.explorer" },
-                    { "key": "ctrl+shift+g", "command": "workbench.view.scm" },
-                    { "key": "ctrl+shift+d", "command": "workbench.view.debug" },
-                    { "key": "ctrl+j", "command": "workbench.action.togglePanel" },
-                    { "key": "ctrl+k a", "command": "workbench.action.tasks.runTask", "args": "kubectl-apply", "when": "editorLangId == yaml" },
-                    { "key": "ctrl+k v", "command": "workbench.action.tasks.runTask", "args": "kubectl-get", "when": "resourceScheme == file" },
-                    { "key": "ctrl+k l", "command": "workbench.action.tasks.runTask", "args": "kubectl-logs", "when": "resourceScheme == file" },
-                    { "key": "ctrl+k d", "command": "workbench.action.tasks.runTask", "args": "helm-deploy", "when": "editorLangId == yaml" },
-                    { "key": "ctrl+k f", "command": "editor.action.formatDocument", "when": "editorLangId == yaml" }
+                    {
+                        "key": "alt+g c",
+                        "command": "git.commit",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g s",
+                        "command": "git.sync",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g p",
+                        "command": "git.push",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g u",
+                        "command": "git.pull",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g o",
+                        "command": "git.openRepository"
+                    },
+                    {
+                        "key": "alt+s",
+                        "command": "workbench.action.toggleStatusbarVisibility"
+                    },
+                    {
+                        "key": "alt+a",
+                        "command": "workbench.action.toggleActivityBarVisibility"
+                    },
+                    {
+                        "key": "alt+t",
+                        "command": "workbench.action.selectTheme"
+                    },
+                    {
+                        "key": "alt+h",
+                        "command": "workbench.action.closeAllEditors"
+                    },
+                    {
+                        "key": "alt+f",
+                        "command": "workbench.action.toggleZenMode"
+                    },
+                    {
+                        "key": "alt+p",
+                        "command": "workbench.action.showCommands"
+                    },
+                    {
+                        "key": "alt+e",
+                        "command": "workbench.view.explorer"
+                    },
+                    {
+                        "key": "alt+m",
+                        "command": "editor.action.toggleMinimap"
+                    },
+                    {
+                        "key": "ctrl+k z",
+                        "command": "workbench.action.toggleZenMode"
+                    },
+                    {
+                        "key": "ctrl+k x",
+                        "command": "notifications.clearAll"
+                    },
+                    {
+                        "key": "ctrl+j",
+                        "command": "workbench.action.togglePanel"
+                    },
+                    {
+                        "key": "alt+k a",
+                        "command": "workbench.action.tasks.runTask",
+                        "args": "kubectl-apply",
+                        "when": "editorLangId == yaml"
+                    },
+                    {
+                        "key": "alt+k g",
+                        "command": "workbench.action.tasks.runTask",
+                        "args": "kubectl-get",
+                        "when": "resourceScheme == file"
+                    },
+                    {
+                        "key": "alt+k l",
+                        "command": "workbench.action.tasks.runTask",
+                        "args": "kubectl-logs",
+                        "when": "resourceScheme == file"
+                    },
+                    {
+                        "key": "alt+k d",
+                        "command": "workbench.action.tasks.runTask",
+                        "args": "helm-deploy",
+                        "when": "editorLangId == yaml"
+                    },
+                    {
+                        "key": "alt+k f",
+                        "command": "editor.action.formatDocument",
+                        "when": "editorLangId == yaml"
+                    }
                 ],
                 "extensions": {
                     "enabled": [
@@ -289,29 +541,117 @@
                     "editor.minimap.enabled": false,
                     "breadcrumbs.enabled": false,
                     "extensions.ignoreRecommendations": true,
-                    "[log]": { "editor.wordWrap": "on", "editor.formatOnSave": false },
+                    "[log]": {
+                        "editor.wordWrap": "on",
+                        "editor.formatOnSave": false
+                    },
                     "terminal.integrated.scrollback": 5000
                 },
                 "keybindings": [
-                    { "key": "ctrl+k ctrl+c", "command": "git.commit", "when": "scmProvider == git" },
-                    { "key": "ctrl+k ctrl+s", "command": "git.sync", "when": "scmProvider == git" },
-                    { "key": "ctrl+k ctrl+p", "command": "git.push", "when": "scmProvider == git" },
-                    { "key": "ctrl+g", "command": "git.openRepository" },
-                    { "key": "ctrl+k z", "command": "workbench.action.toggleZenMode" },
-                    { "key": "ctrl+k x", "command": "notifications.clearAll" },
-                    { "key": "ctrl+k u", "command": "workbench.action.openSettingsJson" },
-                    { "key": "ctrl+shift+f", "command": "workbench.action.findInFiles" },
-                    { "key": "ctrl+shift+e", "command": "workbench.view.explorer" },
-                    { "key": "ctrl+shift+g", "command": "workbench.view.scm" },
-                    { "key": "ctrl+shift+d", "command": "workbench.view.debug" },
-                    { "key": "ctrl+j", "command": "workbench.action.togglePanel" },
-                    { "key": "ctrl+k j", "command": "workbench.action.tasks.runTask", "args": "trigger-build", "when": "resourceScheme == file" },
-                    { "key": "ctrl+k l", "command": "workbench.action.tasks.runTask", "args": "view-logs", "when": "resourceScheme == file" },
-                    { "key": "ctrl+k a", "command": "workbench.action.tasks.runTask", "args": "abort-build", "when": "resourceScheme == file" },
-                    { "key": "ctrl+k s", "command": "workbench.action.tasks.runTask", "args": "build-status", "when": "resourceScheme == file" },
-                    { "key": "ctrl+k f", "command": "editor.action.formatDocument", "when": "editorLangId == groovy" }
+                    {
+                        "key": "alt+g c",
+                        "command": "git.commit",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g s",
+                        "command": "git.sync",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g p",
+                        "command": "git.push",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g u",
+                        "command": "git.pull",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g o",
+                        "command": "git.openRepository"
+                    },
+                    {
+                        "key": "alt+s",
+                        "command": "workbench.action.toggleStatusbarVisibility"
+                    },
+                    {
+                        "key": "alt+a",
+                        "command": "workbench.action.toggleActivityBarVisibility"
+                    },
+                    {
+                        "key": "alt+t",
+                        "command": "workbench.action.selectTheme"
+                    },
+                    {
+                        "key": "alt+h",
+                        "command": "workbench.action.closeAllEditors"
+                    },
+                    {
+                        "key": "alt+f",
+                        "command": "workbench.action.toggleZenMode"
+                    },
+                    {
+                        "key": "alt+p",
+                        "command": "workbench.action.showCommands"
+                    },
+                    {
+                        "key": "alt+e",
+                        "command": "workbench.view.explorer"
+                    },
+                    {
+                        "key": "alt+m",
+                        "command": "editor.action.toggleMinimap"
+                    },
+                    {
+                        "key": "ctrl+k z",
+                        "command": "workbench.action.toggleZenMode"
+                    },
+                    {
+                        "key": "ctrl+k x",
+                        "command": "notifications.clearAll"
+                    },
+                    {
+                        "key": "ctrl+j",
+                        "command": "workbench.action.togglePanel"
+                    },
+                    {
+                        "key": "alt+j b",
+                        "command": "workbench.action.tasks.runTask",
+                        "args": "trigger-build",
+                        "when": "resourceScheme == file"
+                    },
+                    {
+                        "key": "alt+j l",
+                        "command": "workbench.action.tasks.runTask",
+                        "args": "view-logs",
+                        "when": "resourceScheme == file"
+                    },
+                    {
+                        "key": "alt+j a",
+                        "command": "workbench.action.tasks.runTask",
+                        "args": "abort-build",
+                        "when": "resourceScheme == file"
+                    },
+                    {
+                        "key": "alt+j s",
+                        "command": "workbench.action.tasks.runTask",
+                        "args": "build-status",
+                        "when": "resourceScheme == file"
+                    },
+                    {
+                        "key": "alt+j f",
+                        "command": "editor.action.formatDocument",
+                        "when": "editorLangId == groovy"
+                    }
                 ],
-                "extensions": { "enabled": [ "emilast.LogFileHighlighter" ] }
+                "extensions": {
+                    "enabled": [
+                        "emilast.LogFileHighlighter",
+                        "ivory-lab.jenkinsfile-support"
+                    ]
+                }
             },
             {
                 "id": "tdah.powershell-core",
@@ -324,31 +664,115 @@
                     "editor.minimap.enabled": false,
                     "breadcrumbs.enabled": false,
                     "extensions.ignoreRecommendations": true,
-                    "[powershell]": { "editor.defaultFormatter": "ms-vscode.powershell", "editor.formatOnSave": true },
+                    "[powershell]": {
+                        "editor.defaultFormatter": "ms-vscode.powershell",
+                        "editor.formatOnSave": true
+                    },
                     "powershell.codeFormatting.Preset": "OTBS",
                     "powershell.scriptAnalysis.enable": true,
                     "terminal.integrated.defaultProfile.windows": "PowerShell"
                 },
                 "keybindings": [
-                    { "key": "ctrl+k ctrl+c", "command": "git.commit", "when": "scmProvider == git" },
-                    { "key": "ctrl+k ctrl+s", "command": "git.sync", "when": "scmProvider == git" },
-                    { "key": "ctrl+k ctrl+p", "command": "git.push", "when": "scmProvider == git" },
-                    { "key": "ctrl+g", "command": "git.openRepository" },
-                    { "key": "ctrl+k z", "command": "workbench.action.toggleZenMode" },
-                    { "key": "ctrl+k x", "command": "notifications.clearAll" },
-                    { "key": "ctrl+k u", "command": "workbench.action.openSettingsJson" },
-                    { "key": "ctrl+shift+f", "command": "workbench.action.findInFiles" },
-                    { "key": "ctrl+shift+e", "command": "workbench.view.explorer" },
-                    { "key": "ctrl+shift+g", "command": "workbench.view.scm" },
-                    { "key": "ctrl+shift+d", "command": "workbench.view.debug" },
-                    { "key": "ctrl+j", "command": "workbench.action.togglePanel" },
-                    { "key": "ctrl+k e", "command": "workbench.action.tasks.runTask", "args": "execute-script", "when": "editorLangId == powershell" },
-                    { "key": "ctrl+k n", "command": "workbench.action.files.newUntitledFile", "when": "editorLangId == powershell" },
-                    { "key": "ctrl+k s", "command": "workbench.action.files.save", "when": "editorLangId == powershell" },
-                    { "key": "ctrl+k f", "command": "editor.action.formatDocument", "when": "editorLangId == powershell" },
-                    { "key": "ctrl+k l", "command": "workbench.action.togglePanel", "when": "editorLangId == powershell" }
+                    {
+                        "key": "alt+g c",
+                        "command": "git.commit",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g s",
+                        "command": "git.sync",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g p",
+                        "command": "git.push",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g u",
+                        "command": "git.pull",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g o",
+                        "command": "git.openRepository"
+                    },
+                    {
+                        "key": "alt+s",
+                        "command": "workbench.action.toggleStatusbarVisibility"
+                    },
+                    {
+                        "key": "alt+a",
+                        "command": "workbench.action.toggleActivityBarVisibility"
+                    },
+                    {
+                        "key": "alt+t",
+                        "command": "workbench.action.selectTheme"
+                    },
+                    {
+                        "key": "alt+h",
+                        "command": "workbench.action.closeAllEditors"
+                    },
+                    {
+                        "key": "alt+f",
+                        "command": "workbench.action.toggleZenMode"
+                    },
+                    {
+                        "key": "alt+p",
+                        "command": "workbench.action.showCommands"
+                    },
+                    {
+                        "key": "alt+e",
+                        "command": "workbench.view.explorer"
+                    },
+                    {
+                        "key": "alt+m",
+                        "command": "editor.action.toggleMinimap"
+                    },
+                    {
+                        "key": "ctrl+k z",
+                        "command": "workbench.action.toggleZenMode"
+                    },
+                    {
+                        "key": "ctrl+k x",
+                        "command": "notifications.clearAll"
+                    },
+                    {
+                        "key": "ctrl+j",
+                        "command": "workbench.action.togglePanel"
+                    },
+                    {
+                        "key": "alt+w e",
+                        "command": "workbench.action.tasks.runTask",
+                        "args": "execute-script",
+                        "when": "editorLangId == powershell"
+                    },
+                    {
+                        "key": "alt+w n",
+                        "command": "workbench.action.files.newUntitledFile",
+                        "when": "editorLangId == powershell"
+                    },
+                    {
+                        "key": "alt+w s",
+                        "command": "workbench.action.files.save",
+                        "when": "editorLangId == powershell"
+                    },
+                    {
+                        "key": "alt+w f",
+                        "command": "editor.action.formatDocument",
+                        "when": "editorLangId == powershell"
+                    },
+                    {
+                        "key": "alt+w l",
+                        "command": "workbench.action.togglePanel",
+                        "when": "editorLangId == powershell"
+                    }
                 ],
-                "extensions": { "enabled": [ "ms-vscode.powershell" ] }
+                "extensions": {
+                    "enabled": [
+                        "ms-vscode.powershell"
+                    ]
+                }
             },
             {
                 "id": "tdah.sql-server-oracle",
@@ -361,30 +785,218 @@
                     "editor.minimap.enabled": false,
                     "breadcrumbs.enabled": false,
                     "extensions.ignoreRecommendations": true,
-                    "[sql]": { "editor.defaultFormatter": "ms-mssql.mssql", "editor.formatOnSave": true },
+                    "[sql]": {
+                        "editor.defaultFormatter": "ms-mssql.mssql",
+                        "editor.formatOnSave": true
+                    },
                     "mssql.connections": [],
                     "mssql.queryHistory.enabled": true,
                     "mssql.queryHistory.limit": 50
                 },
                 "keybindings": [
-                    { "key": "ctrl+k ctrl+c", "command": "git.commit", "when": "scmProvider == git" },
-                    { "key": "ctrl+k ctrl+s", "command": "git.sync", "when": "scmProvider == git" },
-                    { "key": "ctrl+k ctrl+p", "command": "git.push", "when": "scmProvider == git" },
-                    { "key": "ctrl+g", "command": "git.openRepository" },
-                    { "key": "ctrl+k z", "command": "workbench.action.toggleZenMode" },
-                    { "key": "ctrl+k x", "command": "notifications.clearAll" },
-                    { "key": "ctrl+k u", "command": "workbench.action.openSettingsJson" },
-                    { "key": "ctrl+shift+f", "command": "workbench.action.findInFiles" },
-                    { "key": "ctrl+shift+e", "command": "workbench.view.explorer" },
-                    { "key": "ctrl+shift+g", "command": "workbench.view.scm" },
-                    { "key": "ctrl+shift+d", "command": "workbench.view.debug" },
-                    { "key": "ctrl+j", "command": "workbench.action.togglePanel" },
-                    { "key": "ctrl+k e", "command": "workbench.action.tasks.runTask", "args": "execute-query", "when": "editorLangId == sql" },
-                    { "key": "ctrl+k f", "command": "editor.action.formatDocument", "when": "editorLangId == sql" },
-                    { "key": "ctrl+k d", "command": "workbench.action.tasks.runTask", "args": "switch-database", "when": "editorLangId == sql" },
-                    { "key": "ctrl+k c", "command": "workbench.action.tasks.runTask", "args": "clear-results", "when": "editorLangId == sql" }
+                    {
+                        "key": "alt+g c",
+                        "command": "git.commit",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g s",
+                        "command": "git.sync",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g p",
+                        "command": "git.push",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g u",
+                        "command": "git.pull",
+                        "when": "scmProvider == git"
+                    },
+                    {
+                        "key": "alt+g o",
+                        "command": "git.openRepository"
+                    },
+                    {
+                        "key": "alt+s",
+                        "command": "workbench.action.toggleStatusbarVisibility"
+                    },
+                    {
+                        "key": "alt+a",
+                        "command": "workbench.action.toggleActivityBarVisibility"
+                    },
+                    {
+                        "key": "alt+t",
+                        "command": "workbench.action.selectTheme"
+                    },
+                    {
+                        "key": "alt+h",
+                        "command": "workbench.action.closeAllEditors"
+                    },
+                    {
+                        "key": "alt+f",
+                        "command": "workbench.action.toggleZenMode"
+                    },
+                    {
+                        "key": "alt+p",
+                        "command": "workbench.action.showCommands"
+                    },
+                    {
+                        "key": "alt+e",
+                        "command": "workbench.view.explorer"
+                    },
+                    {
+                        "key": "alt+m",
+                        "command": "editor.action.toggleMinimap"
+                    },
+                    {
+                        "key": "ctrl+k z",
+                        "command": "workbench.action.toggleZenMode"
+                    },
+                    {
+                        "key": "ctrl+k x",
+                        "command": "notifications.clearAll"
+                    },
+                    {
+                        "key": "ctrl+j",
+                        "command": "workbench.action.togglePanel"
+                    },
+                    {
+                        "key": "alt+q e",
+                        "command": "workbench.action.tasks.runTask",
+                        "args": "execute-query",
+                        "when": "editorLangId == sql"
+                    },
+                    {
+                        "key": "alt+q f",
+                        "command": "editor.action.formatDocument",
+                        "when": "editorLangId == sql"
+                    },
+                    {
+                        "key": "alt+q d",
+                        "command": "workbench.action.tasks.runTask",
+                        "args": "switch-database",
+                        "when": "editorLangId == sql"
+                    },
+                    {
+                        "key": "alt+q c",
+                        "command": "workbench.action.tasks.runTask",
+                        "args": "clear-results",
+                        "when": "editorLangId == sql"
+                    }
                 ],
-                "extensions": { "enabled": [ "ms-mssql.mssql", "cweijan.vscode-database-client2" ] }
+                "extensions": {
+                    "enabled": [
+                        "ms-mssql.mssql",
+                        "cweijan.vscode-database-client2"
+                    ]
+                }
+            }
+        ],
+        "walkthroughs": [
+            {
+                "id": "tdah.walkthrough.basics",
+                "title": "TDAH Profile - Getting Started",
+                "description": "Découvrez comment utiliser les profiles TDAH optimisés pour ADHD/ASD avec mode focus, thèmes adaptés, et raccourcis efficaces.",
+                "steps": [
+                    {
+                        "id": "tdah.walkthrough.basics.intro",
+                        "title": "Introduction TDAH",
+                        "description": "Les profiles TDAH sont conçus pour réduire la charge cognitive et améliorer la concentration. Interface ultra-épurée, limites d'onglets (6 max), et personnalisation visuelle pour différencier contextes humain/machine.\n[En savoir plus sur l'architecture](command:markdown.showPreview?%5B%7B%22uri%22%3A%22file%3A%2F%2F%2Fc%3A%2FWORK%2FPersonal%2FProfiles%2Fdocs%2Fadr%2F0006-minimal-ui-inheritance.md%22%7D%5D)",
+                        "media": {
+                            "markdown": "walkthroughs/01-intro.md"
+                        }
+                    },
+                    {
+                        "id": "tdah.walkthrough.basics.fonts",
+                        "title": "Installation Fira Code",
+                        "description": "Installez **FiraCode Nerd Font** pour profiter des ligatures et de la différenciation humain/machine.\n[Télécharger FiraCode](https://www.nerdfonts.com/font-downloads)",
+                        "media": {
+                            "markdown": "walkthroughs/02-fonts.md"
+                        }
+                    },
+                    {
+                        "id": "tdah.walkthrough.basics.themes",
+                        "title": "Thèmes TDAH (Alt+T)",
+                        "description": "Utilisez **Alt+T** pour basculer entre 3 thèmes optimisés:\n• **TDAH Minimal** - Travail normal (bleu pastel)\n• **TDAH Twilight Soft** - Fin de journée (moins lumineux)\n• **TDAH Twilight Hard** - Mode nuit/hyperfocus (très sombre)\n[Changer de thème maintenant](command:workbench.action.selectTheme)",
+                        "media": {
+                            "markdown": "walkthroughs/03-themes.md"
+                        }
+                    },
+                    {
+                        "id": "tdah.walkthrough.basics.focus",
+                        "title": "Mode Focus (Alt+F)",
+                        "description": "Activez le **mode Zen** avec **Alt+F** pour concentration maximale. Cache tous les panels et barres, ne laisse que l'éditeur visible.\n[Activer le mode Focus](command:workbench.action.toggleZenMode)",
+                        "media": {
+                            "markdown": "walkthroughs/04-focus.md"
+                        }
+                    },
+                    {
+                        "id": "tdah.walkthrough.basics.whichkey",
+                        "title": "Which Key (Ctrl+K)",
+                        "description": "Appuyez sur **Ctrl+K** et attendez 750ms pour afficher le menu hiérarchique des raccourcis. Plus besoin de tout mémoriser!\n• `g` - Git (commit, sync, push)\n• `t` - Tasks\n• `n` - Navigation\n• `x` - Utility",
+                        "media": {
+                            "markdown": "walkthroughs/05-whichkey.md"
+                        }
+                    },
+                    {
+                        "id": "tdah.walkthrough.basics.git",
+                        "title": "Raccourcis Git",
+                        "description": "Commandes Git rapides:\n• **Ctrl+K Ctrl+C** - Commit\n• **Ctrl+K Ctrl+S** - Sync (pull + push)\n• **Ctrl+K Ctrl+P** - Push\n• **Ctrl+G** - Ouvrir repository\n[Voir tous les raccourcis](command:markdown.showPreview?%5B%7B%22uri%22%3A%22file%3A%2F%2F%2Fc%3A%2FWORK%2FPersonal%2FProfiles%2Fdocs%2FSHORTCUTS-CHEATSHEET.md%22%7D%5D)",
+                        "media": {
+                            "markdown": "walkthroughs/06-git.md"
+                        }
+                    },
+                    {
+                        "id": "tdah.walkthrough.basics.pomodoro",
+                        "title": "Pomodoro Timer",
+                        "description": "Extension **Pomodoro Timer Focus** pré-installée pour gérer l'hyperfocus et les breaks réguliers. Sessions de 25 minutes avec pauses automatiques.\n[Configurer Pomodoro](command:pomodoro.start)",
+                        "media": {
+                            "markdown": "walkthroughs/07-pomodoro.md"
+                        }
+                    },
+                    {
+                        "id": "tdah.walkthrough.basics.profiles",
+                        "title": "Profiles Spécialisés",
+                        "description": "4 profiles héritent du Default TDAH:\n• **DevOps** $(cloud) - Helm, K8s, Jenkins\n• **CSharp-Cake** $(symbol-method) - .NET, C#\n• **PowerShell-Core** $(terminal-powershell) - Scripts, Pester\n• **SQL-Server-Oracle** $(database) - Bases de données\n[Changer de profile](command:workbench.actions.showProfileMenu)",
+                        "media": {
+                            "markdown": "walkthroughs/08-profiles.md"
+                        }
+                    },
+                    {
+                        "id": "tdah.walkthrough.basics.spellcheck",
+                        "title": "Correction Orthographique FR+EN",
+                        "description": "Le profile Default active la correction orthographique bilingue (français + anglais) avec dictionnaires techniques pré-configurés (kubectl, dotnet, sqlserver, etc.).\n[Installer Code Spell Checker](command:workbench.extensions.installExtension?%22streetsidesoftware.code-spell-checker%22)",
+                        "media": {
+                            "markdown": "walkthroughs/09-spellcheck.md"
+                        }
+                    },
+                    {
+                        "id": "tdah.walkthrough.basics.statusbar",
+                        "title": "Boutons Status Bar",
+                        "description": "3 boutons personnalisés à droite de la status bar:\n• **📋 Shortcuts** - Aide-mémoire raccourcis\n• **🎯 Focus** - Toggle Zen Mode\n• **👤 Profile** - Menu profiles\n[Installer Action Buttons](command:workbench.extensions.installExtension?%22seunlanlege.action-buttons%22)",
+                        "media": {
+                            "markdown": "walkthroughs/10-statusbar.md"
+                        }
+                    },
+                    {
+                        "id": "tdah.walkthrough.basics.extensions",
+                        "title": "Extensions Recommandées",
+                        "description": "11 extensions TDAH Core installées dans Default:\n• Pomodoro Timer, Peacock, Todo Tree\n• Bookmarks, Project Manager\n• Task Explorer, GitLens, Error Lens\n• Prettier, Test Explorer, Action Buttons\n[Voir les extensions](command:workbench.extensions.action.showExtensionsWithIds?%5B%22n3rds-inc.pomodoro-timer-focus%22%2C%22johnpapa.vscode-peacock%22%2C%22gruntfuggly.todo-tree%22%5D)",
+                        "media": {
+                            "markdown": "walkthroughs/11-extensions.md"
+                        }
+                    },
+                    {
+                        "id": "tdah.walkthrough.basics.nextsteps",
+                        "title": "Prochaines Étapes",
+                        "description": "Continuez votre configuration:\n1. Consultez le [Guide d'Installation](command:markdown.showPreview?%5B%7B%22uri%22%3A%22file%3A%2F%2F%2Fc%3A%2FWORK%2FPersonal%2FProfiles%2FINSTALLATION-GUIDE.md%22%7D%5D)\n2. Lisez le [README complet](command:markdown.showPreview?%5B%7B%22uri%22%3A%22file%3A%2F%2F%2Fc%3A%2FWORK%2FPersonal%2FProfiles%2Fprofiles-source%2FREADME.md%22%7D%5D)\n3. Explorez les [ADR (décisions d'architecture)](command:revealInExplorer?%22c%3A%2FWORK%2FPersonal%2FProfiles%2Fdocs%2Fadr%22)\n4. Testez les raccourcis avec Which Key (Ctrl+K)",
+                        "media": {
+                            "markdown": "walkthroughs/12-nextsteps.md"
+                        }
+                    }
+                ]
             }
         ]
     }

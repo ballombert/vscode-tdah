@@ -1,0 +1,28 @@
+{
+    "recommendations": [
+        "// === SQL Server & Oracle ===",
+        "ms-mssql.mssql",
+        "ms-mssql.sql-database-projects-vscode",
+        "cweijan.vscode-database-client2",
+        "Oracle.sql-developer",
+        "inferrinizzard.prettier-sql-vscode",
+        "// === Data Visualization ===",
+        "mechatroner.rainbow-csv",
+        "dineug.vuerd-vscode",
+        "// === TDAH Core Extensions ===",
+        "n3rds-inc.pomodoro-timer-focus",
+        "johnpapa.vscode-peacock",
+        "gruntfuggly.todo-tree",
+        "alefragnani.bookmarks",
+        "alefragnani.project-manager",
+        "// === Task & Automation ===",
+        "spmeesseman.vscode-taskexplorer",
+        "seunlanlege.action-buttons",
+        "// === Git & Version Control ===",
+        "eamodio.gitlens",
+        "// === Code Quality ===",
+        "usernamehw.errorlens",
+        "esbenp.prettier-vscode"
+    ],
+    "unwantedRecommendations": []
+}
